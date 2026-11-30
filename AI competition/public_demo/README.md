@@ -12,7 +12,7 @@
 2. 保留本目錄及兩個相鄰的 `.Report`、`.SemanticModel` 資料夾，使用新版 **Power BI Desktop** 開啟 [EMI_Public.pbip](EMI_Public.pbip)。只下載單一 PBIP 文字檔不足以開啟報表。
 3. 按 **重新整理** 載入模型內嵌的合成資料。無須 Python、SQL Server、Azure、帳號密碼或原始校務檔案；Desktop 本身需已安裝。
 4. 第一頁選 `DEMO101`，查看三名示例教師及五構面分數；按「查看推薦」進第二頁。
-5. 第二頁教師橫條由高到低排序；點選一位教師，摘要與證據表跟著篩選。點空白解除；`DEMO401` 展示只有一名有證據候選的情境。
+5. 第二頁以唯讀卡片顯示第一頁選定的課程，不再提供課程清單；更換課程請返回第一頁。教師橫條由高到低排序，點選一位教師，摘要與證據表跟著篩選。點空白解除；`DEMO401` 展示只有一名有證據候選的情境。
 
 Desktop 編輯模式的導覽按鈕使用 Ctrl＋點擊，也可直接按下方頁籤切頁。公開 PBIX 與 PBIP 都是這批合成資料；真實本機報表不能直接公開。
 
@@ -51,3 +51,7 @@ uv run --locked python -m unittest discover -s src -p test_public_demo.py -v
 本報表本身不會呼叫 LLM。完整規劃、前後端與 Azure SQL 的關係、工具呼叫、embedding、防注入及 OpenAI 額度說明見 [Agent 與 API 架構](../AGENT_API_ARCHITECTURE.md)。這份文件明確區分已完成與待實作，不代表已部署雲端 Agent。
 
 Power BI 格式參考：[Microsoft PBIP 文件](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview)。
+
+## 研究專長與 A/B 試驗（2026-11-30）
+
+第二頁新增完全虛構的研究專長、文字契合度與 5%／10%／15% 權重試驗，對照原 A 版與研究試驗 B 版名次。原五構面推薦分數不變；文字契合度不代表教學能力、英語授課資格或承接意願。PBIX 已由 Desktop 匯出並確認兩頁與新區塊；驗收紀錄見 `desktop_verification.json`。

@@ -82,6 +82,17 @@ class PublicDemoTests(unittest.TestCase):
             page = json.loads((output / "EMI_Public.Report/definition/pages/CandidateDetail/page.json").read_text(encoding="utf-8"))
             self.assertTrue(any(r["source"] == "TeacherScores" and r["target"] == "Evidence" and r["type"] == "DataFilter"
                                 for r in page["visualInteractions"]))
+            slicer_path = output / "EMI_Public.Report/definition/pages/CandidateDetail/visuals/Selector/visual.json"
+            hidden = json.loads(slicer_path.read_text(encoding="utf-8"))
+            first = json.loads((output / "EMI_Public.Report/definition/pages/CourseSelection/visuals/Selector/visual.json").read_text(encoding="utf-8"))
+            self.assertTrue(hidden["isHidden"])
+            self.assertNotIn("isHidden", first)
+            self.assertEqual(hidden["visual"]["syncGroup"], first["visual"]["syncGroup"])
+            card = json.loads((output / "EMI_Public.Report/definition/pages/CandidateDetail/visuals/SelectedCourseCard/visual.json").read_text(encoding="utf-8"))
+            binding = card["visual"]["query"]["queryState"]["Data"]["projections"][0]["field"]["Measure"]
+            self.assertEqual(binding["Property"], "SelectedCourseDisplay")
+            courses = next(t for t in model["model"]["tables"] if t["name"] == "Courses")
+            self.assertTrue(any("SELECTEDVALUE(Courses[CourseCode]" in m["expression"] for m in courses["measures"]))
 
 
 if __name__ == "__main__":

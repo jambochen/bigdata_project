@@ -43,6 +43,12 @@
               ]
             }
           }
+        ],
+        "measures": [
+          {
+            "name": "SelectedCourseDisplay",
+            "expression": "SELECTEDVALUE(Courses[CourseCode], \"請返回第一頁選課\")"
+          }
         ]
       },
       {
@@ -217,6 +223,253 @@
             }
           }
         ]
+      },
+      {
+        "name": "ResearchFit",
+        "columns": [
+          {
+            "name": "CandidateKey",
+            "dataType": "string",
+            "sourceColumn": "CandidateKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CourseCode",
+            "dataType": "string",
+            "sourceColumn": "CourseCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Teacher",
+            "dataType": "string",
+            "sourceColumn": "Teacher",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FitText",
+            "dataType": "string",
+            "sourceColumn": "FitText",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ResearchRaw",
+            "dataType": "string",
+            "sourceColumn": "ResearchRaw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ResearchDisplay",
+            "dataType": "string",
+            "sourceColumn": "ResearchDisplay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MatchedTopics",
+            "dataType": "string",
+            "sourceColumn": "MatchedTopics",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SourceURL",
+            "dataType": "string",
+            "sourceColumn": "SourceURL",
+            "summarizeBy": "none",
+            "dataCategory": "WebUrl"
+          },
+          {
+            "name": "CollectedAt",
+            "dataType": "string",
+            "sourceColumn": "CollectedAt",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IdentityStatus",
+            "dataType": "string",
+            "sourceColumn": "IdentityStatus",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Note",
+            "dataType": "string",
+            "sourceColumn": "Note",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ResearchFit",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"CandidateKey\", \"CourseCode\", \"Teacher\", \"FitText\", \"ResearchRaw\", \"ResearchDisplay\", \"MatchedTopics\", \"SourceURL\", \"CollectedAt\", \"IdentityStatus\", \"Note\"}, {",
+                "        {\"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", \"0.349\", \"Data structures；Algorithms；Programming languages\", \"Data structures；Algorithms；Programming languages\", \"演算法、資料結構\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", \"0.065\", \"Computer architecture；Operating systems；Virtual machines\", \"Computer architecture；Operating systems；Virtual machines\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", \"0.060\", \"Software engineering；Distributed systems；Cloud computing\", \"Software engineering；Distributed systems；Cloud computing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", \"0.698\", \"Computer architecture；Operating systems；Virtual machines\", \"Computer architecture；Operating systems；Virtual machines\", \"作業系統、計算機架構\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", \"0.076\", \"Computer networks；Network security；Embedded systems\", \"Computer networks；Network security；Embedded systems\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", \"0.048\", \"Wireless networks；Internet of Things；Routing\", \"Wireless networks；Internet of Things；Routing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", \"0.336\", \"Wireless networks；Internet of Things；Routing\", \"Wireless networks；Internet of Things；Routing\", \"網路通訊\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", \"0.536\", \"Computer networks；Network security；Embedded systems\", \"Computer networks；Network security；Embedded systems\", \"網路通訊、資訊安全\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", \"0.066\", \"Software engineering；Distributed systems；Cloud computing\", \"Software engineering；Distributed systems；Cloud computing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", \"0.789\", \"Quantum computing；Quantum algorithms\", \"Quantum computing；Quantum algorithms\", \"演算法、量子運算\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"CandidateKey\", type text}, {\"CourseCode\", type text}, {\"Teacher\", type text}, {\"FitText\", type text}, {\"ResearchRaw\", type text}, {\"ResearchDisplay\", type text}, {\"MatchedTopics\", type text}, {\"SourceURL\", type text}, {\"CollectedAt\", type text}, {\"IdentityStatus\", type text}, {\"Note\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ResearchTrials",
+        "columns": [
+          {
+            "name": "TrialKey",
+            "dataType": "string",
+            "sourceColumn": "TrialKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CandidateKey",
+            "dataType": "string",
+            "sourceColumn": "CandidateKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CourseCode",
+            "dataType": "string",
+            "sourceColumn": "CourseCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Teacher",
+            "dataType": "string",
+            "sourceColumn": "Teacher",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ARank",
+            "dataType": "int64",
+            "sourceColumn": "ARank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeightLabel",
+            "dataType": "string",
+            "sourceColumn": "WeightLabel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BScore",
+            "dataType": "double",
+            "sourceColumn": "BScore",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BRank",
+            "dataType": "int64",
+            "sourceColumn": "BRank",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BTop3",
+            "dataType": "double",
+            "sourceColumn": "BTop3",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ResearchTrials",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"TrialKey\", \"CandidateKey\", \"CourseCode\", \"Teacher\", \"ARank\", \"WeightLabel\", \"BScore\", \"BRank\", \"BTop3\"}, {",
+                "        {\"DEMO101|PUBLIC-TA|5\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"5%\", 81.75, 1, 1.0},\n        {\"DEMO101|PUBLIC-TA|10\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"10%\", 79.29, 1, 1.0},\n        {\"DEMO101|PUBLIC-TA|15\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"15%\", 76.82, 1, 1.0},\n        {\"DEMO101|PUBLIC-TC|5\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"5%\", 45.3, 2, 1.0},\n        {\"DEMO101|PUBLIC-TC|10\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"10%\", 43.26, 2, 1.0},\n        {\"DEMO101|PUBLIC-TC|15\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"15%\", 41.22, 2, 1.0},\n        {\"DEMO101|PUBLIC-TB|5\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 3, \"5%\", 36.3, 3, 1.0},\n        {\"DEMO101|PUBLIC-TB|10\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 3, \"10%\", 34.71, 3, 1.0},\n        {\"DEMO101|PUBLIC-TB|15\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 3, \"15%\", 33.11, 3, 1.0},\n        {\"DEMO201|PUBLIC-TC|5\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"5%\", 65.87, 1, 1.0},\n        {\"DEMO201|PUBLIC-TC|10\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"10%\", 66.08, 1, 1.0},\n        {\"DEMO201|PUBLIC-TC|15\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"15%\", 66.29, 1, 1.0},\n        {\"DEMO201|PUBLIC-TD|5\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"5%\", 54.57, 2, 1.0},\n        {\"DEMO201|PUBLIC-TD|10\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"10%\", 52.09, 2, 1.0},\n        {\"DEMO201|PUBLIC-TD|15\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"15%\", 49.62, 2, 1.0},\n        {\"DEMO201|PUBLIC-TE|5\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"5%\", 29.54, 3, 1.0},\n        {\"DEMO201|PUBLIC-TE|10\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"10%\", 28.24, 3, 1.0},\n        {\"DEMO201|PUBLIC-TE|15\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"15%\", 26.94, 3, 1.0},\n        {\"DEMO301|PUBLIC-TE|5\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"5%\", 60.89, 1, 1.0},\n        {\"DEMO301|PUBLIC-TE|10\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"10%\", 59.46, 1, 1.0},\n        {\"DEMO301|PUBLIC-TE|15\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"15%\", 58.02, 1, 1.0},\n        {\"DEMO301|PUBLIC-TD|5\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"5%\", 31.52, 2, 1.0},\n        {\"DEMO301|PUBLIC-TD|10\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"10%\", 32.68, 2, 1.0},\n        {\"DEMO301|PUBLIC-TD|15\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"15%\", 33.84, 2, 1.0},\n        {\"DEMO301|PUBLIC-TB|5\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"5%\", 26.29, 3, 1.0},\n        {\"DEMO301|PUBLIC-TB|10\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"10%\", 25.26, 3, 1.0},\n        {\"DEMO301|PUBLIC-TB|15\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"15%\", 24.22, 3, 1.0},\n        {\"DEMO401|PUBLIC-TF|5\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"5%\", 35.61, 1, 1.0},\n        {\"DEMO401|PUBLIC-TF|10\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"10%\", 37.88, 1, 1.0},\n        {\"DEMO401|PUBLIC-TF|15\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"15%\", 40.16, 1, 1.0}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"TrialKey\", type text}, {\"CandidateKey\", type text}, {\"CourseCode\", type text}, {\"Teacher\", type text}, {\"ARank\", Int64.Type}, {\"WeightLabel\", type text}, {\"BScore\", type number}, {\"BRank\", Int64.Type}, {\"BTop3\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "TrialRankText",
+            "expression": "IF(COUNTROWS(ResearchTrials)=0, BLANK(), IF(HASONEVALUE(ResearchWeights[WeightLabel]) && NOT ISBLANK(MAX(ResearchTrials[BRank])), FORMAT(MAX(ResearchTrials[BRank]), \"0\"), \"未計算\"))"
+          },
+          {
+            "name": "TrialScoreText",
+            "expression": "IF(COUNTROWS(ResearchTrials)=0, BLANK(), IF(HASONEVALUE(ResearchWeights[WeightLabel]) && NOT ISBLANK(MAX(ResearchTrials[BScore])), FORMAT(MAX(ResearchTrials[BScore]), \"0.00\"), \"未計算\"))"
+          }
+        ]
+      },
+      {
+        "name": "ResearchWeights",
+        "columns": [
+          {
+            "name": "WeightLabel",
+            "dataType": "string",
+            "sourceColumn": "WeightLabel",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ResearchWeights",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"WeightLabel\"}, {",
+                "        {\"5%\"},\n        {\"10%\"},\n        {\"15%\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"WeightLabel\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ResearchStatus",
+        "columns": [
+          {
+            "name": "CourseCode",
+            "dataType": "string",
+            "sourceColumn": "CourseCode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StatusText",
+            "dataType": "string",
+            "sourceColumn": "StatusText",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ResearchStatus",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"CourseCode\", \"StatusText\"}, {",
+                "        {\"DEMO101\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO201\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO301\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO401\", \"完全虛構；完整池 1 位；B 為研究權重試驗，不更動原推薦。\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"CourseCode\", type text}, {\"StatusText\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ResearchStatusDisplay",
+            "expression": "IF(HASONEVALUE(Courses[CourseCode]), SELECTEDVALUE(ResearchStatus[StatusText]), \"請第一頁選擇單一課程\")"
+          }
+        ]
       }
     ],
     "relationships": [
@@ -234,6 +487,38 @@
         "fromColumn": "CandidateKey",
         "toTable": "Candidates",
         "toColumn": "CandidateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "18b108b9-b24e-5d60-9648-fda7dcb3289d",
+        "fromTable": "ResearchFit",
+        "fromColumn": "CandidateKey",
+        "toTable": "Candidates",
+        "toColumn": "CandidateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "cb6cd2e8-a1ac-5bbd-9397-9043dc154464",
+        "fromTable": "ResearchTrials",
+        "fromColumn": "CandidateKey",
+        "toTable": "Candidates",
+        "toColumn": "CandidateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "2be53366-8e08-5059-8b5d-ac1a1b8146c2",
+        "fromTable": "ResearchTrials",
+        "fromColumn": "WeightLabel",
+        "toTable": "ResearchWeights",
+        "toColumn": "WeightLabel",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b50e3cbe-5597-57c7-922a-20838fb10338",
+        "fromTable": "ResearchStatus",
+        "fromColumn": "CourseCode",
+        "toTable": "Courses",
+        "toColumn": "CourseCode",
         "crossFilteringBehavior": "oneDirection"
       }
     ]

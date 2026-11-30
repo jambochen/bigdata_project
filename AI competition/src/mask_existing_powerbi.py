@@ -5,7 +5,7 @@ from pathlib import Path
 from powerbi_privacy import mask_teacher_name
 
 ROOT=Path(__file__).resolve().parents[1]
-REPORT_DIRS=["powerbi","powerbi_two_pages","powerbi_hiring_style"]
+REPORT_DIRS=["tmp/powerbi_build/base", "tmp/powerbi_build/two_pages", "outputs/powerbi_hiring_style"]
 
 def main():
     mapping={}
@@ -17,11 +17,13 @@ def main():
             raw=c.get("name","").strip()
             if raw:
                 mapping[raw]=mask_teacher_name(raw)
-    data=ROOT/"outputs/powerbi/data"
+    data=ROOT/"tmp/powerbi_build/base/data"
     count=0
     collisions=0
     for table in ["Candidates","Evidence"]:
         p=data/f"{table}.csv"
+        if not p.is_file():
+            continue
         with p.open(encoding="utf-8-sig",newline="") as f:
             reader=csv.DictReader(f)
             cols=reader.fieldnames
@@ -43,8 +45,8 @@ def main():
     scrubbed=0
     caches=0
     for name in REPORT_DIRS:
-        folder=(ROOT/"outputs"/name).resolve()
-        assert folder.is_relative_to((ROOT/"outputs").resolve())
+        folder=(ROOT/name).resolve()
+        assert any(folder.is_relative_to((ROOT/base).resolve()) for base in ("outputs", "tmp/powerbi_build"))
         for p in folder.rglob("*"):
             if not p.is_file():
                 continue

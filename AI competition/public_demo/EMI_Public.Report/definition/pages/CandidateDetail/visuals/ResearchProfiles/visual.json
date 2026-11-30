@@ -1,0 +1,254 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ResearchProfiles",
+  "position": {
+    "x": 308,
+    "y": 344,
+    "width": 948,
+    "height": 150,
+    "z": 2,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Candidates"
+                    }
+                  },
+                  "Property": "Teacher"
+                }
+              },
+              "queryRef": "Candidates.Teacher",
+              "displayName": "教師"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResearchFit"
+                    }
+                  },
+                  "Property": "FitText"
+                }
+              },
+              "queryRef": "ResearchFit.FitText",
+              "displayName": "文字契合"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResearchFit"
+                    }
+                  },
+                  "Property": "ResearchDisplay"
+                }
+              },
+              "queryRef": "ResearchFit.ResearchDisplay",
+              "displayName": "研究專長摘錄"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResearchFit"
+                    }
+                  },
+                  "Property": "MatchedTopics"
+                }
+              },
+              "queryRef": "ResearchFit.MatchedTopics",
+              "displayName": "領域交集"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResearchFit"
+                    }
+                  },
+                  "Property": "IdentityStatus"
+                }
+              },
+              "queryRef": "ResearchFit.IdentityStatus",
+              "displayName": "對應狀態"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResearchFit"
+                    }
+                  },
+                  "Property": "SourceURL"
+                }
+              },
+              "queryRef": "ResearchFit.SourceURL",
+              "displayName": "來源"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResearchFit"
+                    }
+                  },
+                  "Property": "CollectedAt"
+                }
+              },
+              "queryRef": "ResearchFit.CollectedAt",
+              "displayName": "擷取時間"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ResearchFit"
+                    }
+                  },
+                  "Property": "Note"
+                }
+              },
+              "queryRef": "ResearchFit.Note",
+              "displayName": "解讀限制"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "totals": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'研究專長與來源｜文字契合不等於授課能力或意願'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#243746'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -25,7 +25,9 @@ class SMAAOptions(BaseModel):
     concentration: float = Field(default=50.0, ge=1, le=1000)
 
 
-def analyze(case, options: SMAAOptions) -> dict:
+def analyze(case, options: SMAAOptions, *, research_scores=None, research_weight=0.0) -> dict:
+    if not np.isfinite(research_weight) or not 0 <= research_weight <= 0.25:
+        raise ValueError("研究專長試驗權重須介於 0 與 0.25。")
     if not case.candidate_pool_complete:
         raise ValueError("此快照未確認為完整候選池，請以 --full-pool 重建；不能只重排原前三名。")
     candidates = sorted(case.candidates, key=lambda c: c.id)
@@ -45,6 +47,18 @@ def analyze(case, options: SMAAOptions) -> dict:
              np.array(CENTERS[options.preset]) * options.concentration)
     weights = rng.dirichlet(alpha, options.samples)
     simulations = weights @ values.T
+    baseline = values @ np.array(CENTERS["baseline"]) * 100
+    # Paired draws: original five weights retain their proportions; research is
+    # assigned an explicitly fixed experimental weight. No extra random draws.
+    if research_weight:
+        if research_scores is None or set(research_scores) != {c.id for c in candidates}:
+            raise ValueError("研究專長缺漏時不得補零或刪除候選；本次停用 B 版排名。")
+        research = np.array([research_scores[c.id] for c in candidates], dtype=float)
+        if not np.isfinite(research).all() or ((research < 0) | (research > 1)).any():
+            raise ValueError("研究契合度須為已知的 0–1 值。")
+        simulations = (1 - research_weight) * simulations + research_weight * research
+        baseline = (1 - research_weight) * baseline + 100 * research_weight * research
+        values = np.column_stack([values, research])
     # Pairwise accumulation uses O(samples*n) memory instead of O(samples*n*n).
     greater = np.zeros((options.samples, n), dtype=np.int32)
     equals = np.zeros_like(greater)
@@ -53,7 +67,6 @@ def analyze(case, options: SMAAOptions) -> dict:
         greater += delta > 1e-10
         equals += np.abs(delta) <= 1e-10
     rows = []
-    baseline = values @ np.array(CENTERS["baseline"]) * 100
     baseline_order = sorted(range(n), key=lambda i: (-baseline[i], candidates[i].id))
     baseline_ranks = {i: rank for rank, i in enumerate(baseline_order, 1)}
     for i, candidate in enumerate(candidates):
@@ -79,9 +92,12 @@ def analyze(case, options: SMAAOptions) -> dict:
         "course_code": case.course_code, "version": case.version,
         "method": "SMAA-2; fixed historical criteria, sampled weights",
         "candidate_pool_complete": True, "candidate_count": n,
-        "options": options.model_dump(), "criteria_maxima": CRITERIA,
+        "research_weight": research_weight,
+        "options": options.model_dump(), "criteria_maxima": {**CRITERIA, **({"研究契合度": 1.0} if research_weight else {})},
         "weight_distribution": {"name": "Dirichlet", "alpha": alpha.tolist(),
-                                "mean": (alpha / alpha.sum()).tolist()},
+                                "mean": (alpha / alpha.sum() * (1 - research_weight)).tolist()
+                                         + ([research_weight] if research_weight else []),
+                                "research_weight_fixed": research_weight},
         "tie_policy": "Equal scores share all occupied ranks fractionally; display ties use candidate ID.",
         "candidates": rows,
         "limitations": [

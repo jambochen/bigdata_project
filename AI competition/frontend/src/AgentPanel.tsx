@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ResearchFitPanel from "./ResearchFitPanel";
 
 type Row = { candidate_id: string; name: string; baseline_score: number; baseline_rank: number;
   first_rank_acceptability: number; top3_acceptability: number; expected_rank: number;
@@ -61,6 +62,7 @@ export default function AgentPanel() {
         <ol>{result.tool_trace.map((t, i) => <li key={i}>{t.tool}</li>)}</ol>
         <ul>{result.limitations.map((l, i) => <li key={i}>{l}</li>)}</ul>
       </details>
+      <ResearchFitPanel key={code} courseCode={code} source="synthetic" />
     </div>}
   </section>;
 }

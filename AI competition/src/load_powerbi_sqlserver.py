@@ -10,7 +10,7 @@ from pathlib import Path
 from powerbi_privacy import mask_teacher_name
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"outputs/powerbi"
+OUT=ROOT/"tmp/powerbi_build/base"
 SERVER=r".\SQLEXPRESS"
 DB="EMI_Demo"
 

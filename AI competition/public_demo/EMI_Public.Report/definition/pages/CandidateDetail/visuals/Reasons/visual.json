@@ -3,9 +3,9 @@
   "name": "Reasons",
   "position": {
     "x": 24,
-    "y": 310,
-    "width": 1232,
-    "height": 145,
+    "y": 316,
+    "width": 260,
+    "height": 164,
     "z": 1,
     "tabOrder": 1
   },
@@ -42,20 +42,6 @@
               },
               "queryRef": "Candidates.Summary",
               "displayName": "合成事實摘要"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Candidates"
-                    }
-                  },
-                  "Property": "Review"
-                }
-              },
-              "queryRef": "Candidates.Review",
-              "displayName": "待確認事項"
             }
           ]
         }

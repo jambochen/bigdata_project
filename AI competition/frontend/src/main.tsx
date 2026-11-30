@@ -1,5 +1,6 @@
 import ResearchContext from "./ResearchContext";
 import AgentPanel from "./AgentPanel";
+import ResearchFitPanel from "./ResearchFitPanel";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
@@ -152,6 +153,7 @@ function App() {
       {result.comparison && <ScoreBreakdown comparison={result.comparison} />}
       <p>安排授課前，仍需確認聘任資格、教師意願、授課負荷與時段。</p>
     </section>}
+    {course?.data_source === "actual" && <ResearchFitPanel key={course.course_code} courseCode={course.course_code} source="actual" />}
     <AgentPanel />
     <details className="research"><summary>開課規劃與研究背景</summary><ResearchContext /></details>
   </main>;

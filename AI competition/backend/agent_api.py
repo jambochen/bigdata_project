@@ -28,6 +28,28 @@ def evidence_excerpt(candidate, code):
     return sorted(latest, key=lambda e: e.course_code != code)[:5]
 
 
+def load_research_report(case, source, *, optional=False):
+    from backend.research_fit import candidate_fingerprint
+    directory = ROOT / ("outputs/research_fit" if source == "actual" else "public_demo/research_fit")
+    path = directory / "cases" / f"{case.course_code}.json"
+    if not path.is_file():
+        if optional:
+            return None
+        raise HTTPException(404, "尚無研究契合度報告；請先執行 build_research_fit.py。")
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if ((report.get("course_code"), report.get("version")) != (case.course_code, case.version)
+            or report.get("candidate_fingerprint") != candidate_fingerprint(case)):
+        if optional:
+            return None
+        raise HTTPException(422, "研究報告與候選版本不同，請重建報告。")
+    if (len(report["candidates"]) != len(case.candidates) or
+            {r["candidate_id"] for r in report["candidates"]} != {c.id for c in case.candidates}):
+        if optional:
+            return None
+        raise HTTPException(422, "研究報告與目前候選池不同，請重建報告。")
+    return report
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     message: str = Field(min_length=1, max_length=1500)
@@ -38,7 +60,7 @@ class ChatRequest(BaseModel):
 
 def load_case(code: str, source: str):
     # No paths, SQL, URLs, or provider selection may be supplied by the model.
-    from backend.app import CourseCase
+    from backend.models import CourseCase
     if source == "actual":
         if os.getenv("AGENT_ALLOW_ACTUAL", "false").lower() != "true":
             raise HTTPException(403, "真實資料入口預設關閉；僅限授權本機啟用 AGENT_ALLOW_ACTUAL=true。")
@@ -55,12 +77,13 @@ def load_case(code: str, source: str):
 
 
 class CourseTools:
-    def __init__(self, case, options):
+    def __init__(self, case, options, research_report=None):
         self.case, self.options = case, options
         self.trace = []
         self.completed = set()
         self.analysis = None
         self.finished = asyncio.Event()
+        self.research_report = research_report
 
     def complete(self, name):
         self.completed.add(name)
@@ -102,8 +125,13 @@ class CourseTools:
         if candidate is None:
             raise ValueError("候選不屬於目前課程。")
         self.complete("get_teacher_evidence")
+        research = next((r for r in (self.research_report or {}).get("candidates", [])
+                         if r["candidate_id"] == candidate_id), None)
         return json.dumps({"candidate_id": candidate_id,
-            "evidence": [e.model_dump() for e in evidence_excerpt(candidate, self.case.course_code)]}, ensure_ascii=False)
+            "evidence": [e.model_dump() for e in evidence_excerpt(candidate, self.case.course_code)],
+            "research_fit": ({k: research[k] for k in ("similarity", "matched_topics", "source_url", "identity_status")}
+                             if research else None),
+            "research_warning": "Research fit is supplementary evidence, not teaching qualification or willingness."}, ensure_ascii=False)
 
 
 class FoundryAgent:
@@ -178,7 +206,9 @@ def render_result(case, tools, mode, warnings):
     for row in report["candidates"][:3]:
         candidate = by_id[row["candidate_id"]]
         evidence = evidence_excerpt(candidate, case.course_code)
-        shortlist.append({**row, "scores": candidate.scores,
+        research = next((r for r in (tools.research_report or {}).get("candidates", [])
+                         if r["candidate_id"] == candidate.id), None)
+        shortlist.append({**row, "scores": candidate.scores, "research_fit": research,
             "evidence_ids": [e.id for e in evidence],
             "evidence": [e.model_dump() for e in evidence],
             "administrative_eligibility": "待人工確認"})
@@ -228,6 +258,19 @@ def register_agent_routes(app, model_runner=None):
         except ValueError as error:
             raise HTTPException(422, str(error)) from None
 
+    @app.post("/api/courses/{code}/research-fit")
+    async def research_fit(code: str, options: SMAAOptions, source: Literal["synthetic", "actual"] = "synthetic"):
+        from backend.research_fit import compare
+        if not re.fullmatch(r"[A-Z][A-Z0-9_-]{1,31}", code):
+            raise HTTPException(422, "課號格式不符。")
+        case = load_case(code, source)
+        report = load_research_report(case, source)
+        try:
+            async with gate:
+                return await asyncio.to_thread(compare, case, report, options)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from None
+
     @app.post("/api/agent/chat")
     async def chat(request: ChatRequest):
         case = load_case(request.course_code, request.data_source)
@@ -243,7 +286,8 @@ def register_agent_routes(app, model_runner=None):
         if mode not in ("rules", "foundry_local"):
             raise HTTPException(503, "AGENT_MODE 只支援 rules 或 foundry_local。")
         async with gate:
-            tools, warnings = CourseTools(case, request.smaa), []
+            research = load_research_report(case, request.data_source, optional=True)
+            tools, warnings = CourseTools(case, request.smaa, research), []
             try:
                 # Validate the complete pool before invoking an optional LLM.
                 tools.analysis = await asyncio.to_thread(analyze, case, request.smaa)
@@ -260,7 +304,7 @@ def register_agent_routes(app, model_runner=None):
                     # Never echo model errors/paths, or route school data to a paid API.
                     mode = "rules"
                     warnings.append("本機模型未完成有效工具流程，已回復確定性工具；本次不是 LLM 推薦。")
-                    tools = CourseTools(case, request.smaa)
+                    tools = CourseTools(case, request.smaa, research)
             if mode == "rules":
                 tools.rank_candidates()
                 await asyncio.to_thread(tools.analyze_smaa)

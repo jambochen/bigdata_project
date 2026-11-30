@@ -51,4 +51,7 @@ aside { flex: 2; padding: 16px; background: #e9f1f6; }
 .agent-question { flex-basis: 100%; }
 .agent-question textarea { display: block; width: 100%; min-height: 85px; }
 .agent-panel meter { width: 100px; }
+.research-fit { margin-top: 24px; padding-block: 16px; border-top: 1px solid var(--line); }
+.research-fit table { margin-block: 12px; font-size: 16px; }
+.research-fit select { font: inherit; }
 @media (max-width: 700px) { main { padding-inline: 12px; } .toolbar { flex-wrap: wrap; } .agent-panel { overflow-x: auto; } }

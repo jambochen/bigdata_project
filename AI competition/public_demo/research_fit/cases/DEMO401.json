@@ -1,0 +1,56 @@
+{
+  "course_code": "DEMO401",
+  "version": "synthetic-public-v1",
+  "candidate_fingerprint": "113b27a86e9dbe349afe6e927ee206c201034a2a83359ed8320eb3f3d1a71e85",
+  "method_version": "research-lexical-v1",
+  "method": "char TF-IDF (2–4 grams), versioned bilingual topic expansion, cosine",
+  "course_content": {
+    "course_code": "DEMO401",
+    "course_name": "量子運算入門",
+    "department": "資訊工程學系",
+    "source_reference": "Hand-authored fictional curriculum",
+    "source_kind": "synthetic",
+    "objectives": "Quantum computing, qubits and quantum algorithms. 量子運算與量子演算法。",
+    "text_quality": "objectives_available"
+  },
+  "candidate_pool_complete": true,
+  "candidates": [
+    {
+      "candidate_id": "PUBLIC-TF",
+      "name": "示例教師 F",
+      "identity_status": "synthetic",
+      "profile_id": "FICTIONAL-F",
+      "similarity": 0.7885068333595707,
+      "similarity_label": "研究專長文字契合度（非能力機率）",
+      "research_raw": [
+        "Quantum computing",
+        "Quantum algorithms"
+      ],
+      "research_topics": [
+        "演算法",
+        "量子運算"
+      ],
+      "matched_topics": [
+        "演算法",
+        "量子運算"
+      ],
+      "matching_course_passages": [
+        "Quantum computing, qubits and quantum algorithms. 量子運算與量子演算法"
+      ],
+      "match_note": null,
+      "source_url": null,
+      "source_locator": null,
+      "collected_at": null,
+      "source_updated_at": null,
+      "snapshot_sha256": null,
+      "missing_reason": null
+    }
+  ],
+  "source_kind": "synthetic",
+  "limitations": [
+    "研究專長契合不等於熟悉整門課、EMI 資格、英語授課能力或承接意願。",
+    "姓名＋系所自動配對只是候選對應；人工核對也不代表已取得校方人事編號。",
+    "詞彙表與 TF-IDF 是可檢查的初步方法，尚未驗證準確性，也尚未使用 embedding。",
+    "當前網頁不代表過去學期專長；不得用本次快照宣稱歷史回測已排除未來資訊。"
+  ]
+}

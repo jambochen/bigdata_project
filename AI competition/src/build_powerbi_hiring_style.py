@@ -6,9 +6,10 @@ import copy
 import json
 import zipfile
 from pathlib import Path
+from powerbi_course_display import add_course_measure, set_read_only_course
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "outputs/powerbi_two_pages"
+SOURCE = ROOT / "tmp/powerbi_build/two_pages"
 TEMPLATE = ROOT / "outputs/Employee Hiring and History.pbix"
 OUT = ROOT / "outputs/powerbi_hiring_style"
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/"
@@ -31,6 +32,7 @@ def column(table, name):
 
 def main():
     model = load(SOURCE / "EMI.SemanticModel/model.bim")
+    add_course_measure(model)
     candidates = next(t for t in model["model"]["tables"] if t["name"] == "Candidates")
     measures = {m["name"]: m for m in candidates.get("measures", [])}
     measures["SelectedCourseScore"] = {
@@ -123,7 +125,7 @@ def main():
     copy_visual("CourseSelection", "CourseSelection", "Overview", [45, 82, 865, 195], "課程候選覆蓋｜候選為歷史證據名單")
     copy_visual("CourseSelection", "CandidateDetail", "RankDetail", [45, 350, 1190, 314], "候選比較｜五構面歷史證據分數，非教學品質")
     copy_visual("CandidateDetail", "CandidateDetail", "SelectCourseCandidateDetail", [44, 83, 265, 205], "目前課程｜請選單一課號")
-    copy_visual("CandidateDetail", "CandidateDetail", "ReasonDetail", [44, 348, 265, 326], "推薦摘要與待核對事項")
+    copy_visual("CandidateDetail", "CandidateDetail", "ReasonDetail", [44, 348, 265, 326], "點橫條連動摘要")
     copy_visual("CandidateDetail", "CandidateDetail", "EvidenceDetail", [370, 348, 860, 326], "授課證據｜點上方教師橫條篩選")
 
     measure = {"Measure": {"Expression": {"SourceRef": {"Entity": "Candidates"}}, "Property": "SelectedCourseScore"}}
@@ -144,10 +146,14 @@ def main():
         v = load(SOURCE / f"EMI.Report/definition/pages/{source}/visuals/{button}/visual.json")
         v["position"].update(dict(zip(["x", "y", "width", "height"], rect)))
         save(definition / f"pages/{page}/visuals/{button}/visual.json", v)
+    set_read_only_course(report, "SelectCourseCandidateDetail")
+    from powerbi_research import install_actual
+    install_actual(OUT)
     (OUT / "操作說明.md").write_text(
         "# 範例設計嫁接版：兩頁式 EMI 報表\n\n"
         "以 Power BI Desktop 開啟本目錄 EMI.pbip，完成原 SQL Server Windows 驗證與重新整理。\n"
-        "第一頁選單一課號，再按查看推薦；第二頁橫條依總分降序，點教師會篩選摘要與證據；點空白解除。\n"
+        "第一頁選單一課號，再按查看推薦；第二頁只顯示第一頁選定的課程，改選請返回第一頁。"
+        "第二頁橫條依總分降序，點教師會篩選摘要與證據；點空白解除。\n"
         "Desktop 編輯模式的導覽按鈕通常需 Ctrl+點擊。\n\n"
         "版型背景直接取自使用者提供 Employee Hiring and History.pbix，兩頁皆為1280×720。"
         "未複製原人資模型、書籤、資料或語意；原始範例及既有報表未覆寫。\n"

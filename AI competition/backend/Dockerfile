@@ -11,6 +11,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY backend/ ./backend/
 COPY public_demo/agent_cases/ ./public_demo/agent_cases/
+COPY public_demo/research_fit/ ./public_demo/research_fit/
 RUN useradd --create-home --uid 10001 demo && install -d -o demo -g demo /home/demo/.codex
 USER demo
 ENV CODEX_HOME=/home/demo/.codex

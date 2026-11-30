@@ -30,5 +30,7 @@
   "candidate_course_rows": 10,
   "evidence_links": 43,
   "not_real_results": true,
-  "external_connections": 0
+  "external_connections": 0,
+  "research_fit_rows": 10,
+  "research_trial_rows": 30
 }

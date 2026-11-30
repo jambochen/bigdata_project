@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"outputs/powerbi"
+OUT=ROOT/"tmp/powerbi_build/base"
 REPORT=OUT/"EMI.Report"
 
 def read(p):return json.loads(p.read_text(encoding="utf-8"))

@@ -5,8 +5,8 @@ import shutil
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=ROOT/"outputs/powerbi"
-OUT=ROOT/"outputs/powerbi_two_pages"
+SOURCE=ROOT/"tmp/powerbi_build/base"
+OUT=ROOT/"tmp/powerbi_build/two_pages"
 SCHEMA="https://developer.microsoft.com/json-schemas/fabric/item/"
 
 def load(path):return json.loads(path.read_text(encoding="utf-8"))

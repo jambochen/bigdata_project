@@ -243,8 +243,8 @@ def build_report(destination: Path):
     visual("CourseSelection", "Ranking", "tableEx", "Candidates", [("Rank", "排名"), ("Teacher", "示例教師"),
         ("TotalScore", "證據總分"), ("SameCourseScore", "同課"), ("EMIScore", "正式EMI"), ("EnglishScore", "英語"),
         ("RelatedScore", "相關課"), ("RecencyScore", "新近性")], [24, 310, 1232, 380], "與正式程式相同的五構面計分｜不是教學品質", "Rank")
-    visual("CandidateDetail", "Reasons", "tableEx", "Candidates", [("Teacher", "示例教師"), ("Summary", "合成事實摘要"),
-        ("Review", "待確認事項")], [24, 310, 1232, 145], "點橫條連動摘要")
+    visual("CandidateDetail", "Reasons", "tableEx", "Candidates", [("Teacher", "示例教師"), ("Summary", "合成事實摘要")],
+        [24, 310, 1232, 145], "點橫條連動摘要")
     visual("CandidateDetail", "Evidence", "tableEx", "Evidence", [("Teacher", "示例教師"), ("EvidenceID", "合成證據ID"),
         ("Term", "示例學期"), ("Course", "虛構授課課程"), ("Language", "授課語言"), ("FormalEMI", "正式EMI")],
         [24, 479, 1232, 211], "點橫條連動證據｜紀錄完全虛構", "Term")
@@ -284,11 +284,14 @@ def build(destination: Path = PUBLIC):
     build_model(destination, tables)
     build_report(destination)
     set_read_only_course(destination / "EMI_Public.Report", "Selector")
+    from powerbi_research import install_public
+    research = install_public(destination, build_cases(rows, include_all=True))
     audit = {"data_source": VERSION, "source": "hand-authored fictional scenarios; no real data read",
         "scoring": "src/recommend_teachers.py::rank_teachers (same five-component rules)",
         "term_order": TERMS, "source_offerings": len(rows), "courses": len(cases),
         "candidate_course_rows": len(tables["Candidates"]), "evidence_links": len(tables["Evidence"]),
-        "not_real_results": True, "external_connections": 0}
+        "not_real_results": True, "external_connections": 0,
+        "research_fit_rows": len(research["ResearchFit"]), "research_trial_rows": len(research["ResearchTrials"])}
     save(destination / "manifest.json", audit)
     return audit
 
