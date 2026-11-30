@@ -6,6 +6,9 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       EXPLANATION_MODE: ${EXPLANATION_MODE:-local}
+      AGENT_MODE: ${AGENT_MODE:-rules}
+      FOUNDRY_LOCAL_MODEL: ${FOUNDRY_LOCAL_MODEL:-phi-4-mini}
+      AGENT_ALLOW_ACTUAL: "false"
       AZURE_OPENAI_ENDPOINT:
       AZURE_OPENAI_DEPLOYMENT:
       AZURE_OPENAI_API_KEY:

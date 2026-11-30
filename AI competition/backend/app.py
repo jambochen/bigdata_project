@@ -50,10 +50,13 @@ class CourseCase(BaseModel):
     course_code: str
     version: str
     candidates: list[Candidate]
+    candidate_pool_complete: bool = False
 
 
 class CourseResponse(CourseCase):
     data_source: Literal["actual", "synthetic"]
+    coverage_warning: str | None = None
+    score_method: str = "歷史推薦程式預先計算的快照；不是模型給分"
 
 
 class CourseRepository(Protocol):
@@ -61,7 +64,7 @@ class CourseRepository(Protocol):
 
 
 class JsonCourseRepository:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, synthetic_scores: bool = False):
         self.case = CourseCase.model_validate_json(path.read_text(encoding="utf-8"))
 
         for candidate in self.case.candidates:
@@ -80,13 +83,39 @@ class JsonCourseRepository:
                 elif e.emi.strip() in ("未知", ""):
                     facts["unknown_emi"].append(e.id)
             candidate.facts = facts
+            if synthetic_scores:
+                candidate.scores = {
+                    "同課經驗": min(30, 10 * len(facts["same_course"])),
+                    "正式 EMI": min(30, 10 * len(facts["formal"])),
+                    "英語授課": min(15, 5 * len(facts["english"])),
+                    "其他課程經驗": min(15, 5 * (len(candidate.evidence)-len(facts["same_course"]))),
+                }
+        if synthetic_scores:
+            self.case.candidates.sort(key=lambda c: (-sum(c.scores.values()), c.id))
 
     def get_case(self, code: str) -> CourseCase | None:
-        return self.case if code == self.case.course_code else None
+        return self.case.model_copy(deep=True) if code == self.case.course_code else None
 
 
 class Selection(BaseModel):
     candidate_ids: list[str] = Field(min_length=1, max_length=3)
+
+
+class DemoRepository:
+    def __init__(self):
+        self.repos = [JsonCourseRepository(Path(__file__).with_name(name), synthetic_scores=True)
+                      for name in ("case.json", "case_insufficient.json")]
+
+    def get_case(self, code: str) -> CourseCase | None:
+        return next((case for repo in self.repos if (case := repo.get_case(code)) is not None), None)
+
+
+class ActualRepository:
+    def __init__(self, directory: Path):
+        self.repos = [JsonCourseRepository(p) for p in sorted(directory.glob("*.json"))]
+
+    def get_case(self, code: str) -> CourseCase | None:
+        return next((case for repo in self.repos if (case := repo.get_case(code)) is not None), None)
 
 
 class Reason(BaseModel):
@@ -207,11 +236,17 @@ class CodexProvider:
 
 class AzureProvider:
     def __init__(self):
-        self.url = os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/") + "/openai/v1/chat/completions"
-        self.key = os.environ["AZURE_OPENAI_API_KEY"]
-        self.model = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+        self.endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip().rstrip("/")
+        self.key = os.getenv("AZURE_OPENAI_API_KEY", "").strip()
+        self.model = os.getenv("AZURE_OPENAI_DEPLOYMENT", "").strip()
 
     async def explain(self, case: ExplanationInput) -> Explanation:
+        missing = [name for name, value in (("AZURE_OPENAI_ENDPOINT", self.endpoint),
+            ("AZURE_OPENAI_API_KEY", self.key), ("AZURE_OPENAI_DEPLOYMENT", self.model)) if not value]
+        if missing:
+            raise HTTPException(503, "Azure 尚未設定：" + "、".join(missing) + "；仍可查看候選與證據")
+        if not self.endpoint.startswith("https://"):
+            raise HTTPException(503, "Azure endpoint 必須是 HTTPS 資源根網址")
         payload = {
             "model": self.model,
             "messages": [
@@ -223,7 +258,7 @@ class AzureProvider:
             }},
         }
         async with httpx.AsyncClient(timeout=25) as client:
-            response = await client.post(self.url, headers={"api-key": self.key}, json=payload)
+            response = await client.post(self.endpoint + "/openai/v1/chat/completions", headers={"api-key": self.key}, json=payload)
             response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
         return explain_facts(case, Draft.model_validate_json(content), "azure")
@@ -240,7 +275,9 @@ def create_app(repo: CourseRepository, provider: ExplanationProvider, actual: Co
         case = repository.get_case(code)
         if case is None:
             raise HTTPException(404, "找不到課程")
-        return CourseResponse(**case.model_dump(), data_source="synthetic" if synthetic else "actual")
+        return CourseResponse(**case.model_dump(), data_source="synthetic" if synthetic else "actual",
+            coverage_warning=f"目前只有 {len(case.candidates)} 位有證據候選，未達三位，不補入無紀錄人選。" if len(case.candidates)<3 else None,
+            score_method="合成示例專用規則：同課每筆10分上限30、正式EMI每筆10分上限30、英語每筆5分上限15、其他課程每筆5分上限15。新近性未計分，上限90，滿分尺度100；由後端依證據重算。" if synthetic else "歷史推薦程式預先計算的快照；不是模型給分")
 
     @app.post("/api/courses/{code}/explanation")
     async def explain(code: str, selection: Selection, synthetic: bool = False) -> Explanation:
@@ -265,13 +302,15 @@ def create_app(repo: CourseRepository, provider: ExplanationProvider, actual: Co
             raise HTTPException(502, "說明缺少候選人或含無效引用")
         return result
 
+    from backend.agent_api import register_agent_routes
+    register_agent_routes(app)
     return app
 
 
-mode = os.getenv("EXPLANATION_MODE", "codex")
+mode = os.getenv("EXPLANATION_MODE", "local")
 providers = {"local": LocalProvider, "azure": AzureProvider, "codex": CodexProvider}
 if mode not in providers:
     raise ValueError("EXPLANATION_MODE must be local, azure or codex")
 actual_path = Path(__file__).resolve().parents[1] / "outputs/demo/CE2005.json"
-app = create_app(JsonCourseRepository(Path(__file__).with_name("case.json")), providers[mode](),
-                 JsonCourseRepository(actual_path) if actual_path.is_file() else None)
+app = create_app(DemoRepository(), providers[mode](),
+                 ActualRepository(actual_path.parent) if actual_path.parent.is_dir() else None)

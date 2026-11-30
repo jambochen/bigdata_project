@@ -1,11 +1,12 @@
 import ResearchContext from "./ResearchContext";
+import AgentPanel from "./AgentPanel";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
 type Evidence = { id: string; term: string; course: string; language: string; emi: string };
 type Candidate = { id: string; name: string; facts: Record<FactKey, string[]>; scores: Record<string, number>; evidence: Evidence[] };
-type Course = { data_source: "actual" | "synthetic"; version: string; course_code: string; candidates: Candidate[] };
+type Course = { data_source: "actual" | "synthetic"; version: string; course_code: string; candidates: Candidate[]; coverage_warning: string | null; score_method: string };
 type Comparison = { first: string; second: string; first_total: number; second_total: number; gap: number; differences: Record<string, number> };
 type Result = { comparison: Comparison | null; source: "local" | "azure" | "codex"; reasons: { candidate_id: string; text: string; evidence_ids: string[] }[] };
 
@@ -54,7 +55,7 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const [synthetic, setSynthetic] = useState(true);
+  const [synthetic, setSynthetic] = useState(false);
   async function load(value: string, sample = synthetic) {
     setBusy(true);
     setError("");
@@ -103,12 +104,15 @@ function App() {
       void load(code, e.target.checked);
     }} /> 使用合成展示案例</label>
     </div>
+    <button disabled={busy} onClick={() => { setCode("DEMO-LOW"); setSynthetic(true); void load("DEMO-LOW", true); }}>查看證據不足案例</button>
     {course && <p className="metadata">{course.data_source === "actual"
-      ? "實際資料 · 115-0012 開課紀錄（1051–1151）。教師以代碼呈現，摘要在本機產生。"
+      ? "實際資料 · 115-0012 開課紀錄（1051–1151）。僅限授權本機查看，教師按來源姓名辨識，尚未核對人事 ID；摘要在本機產生。"
       : "合成展示案例 · 教師、授課證據與分數為示例。"} 聘任資格、意願、負荷與時段均待人工核對。</p>}
     {error && <p role="alert">{error} {!course && <button onClick={openDemo}>開啟 CE2005 合成案例</button>}</p>}
     {busy && <p role="status">{course ? "正在整理所選教師的摘要與引用…" : "正在讀取候選人的授課紀錄…"}</p>}
     {course && <section><h2>{course.course_code} 候選人</h2>
+      {course.coverage_warning && <p role="status">{course.coverage_warning}</p>}
+      <details><summary>分數來源與規則</summary><p>{course.score_method}</p></details>
       {synthetic && course.course_code === "CE2005" && <p className="metadata">若要將這門必修改為英語授課，哪位教師教過同一門課？哪位有正式 EMI 紀錄？</p>}
       {course.candidates.length ? <table className="comparison">
         <thead><tr><th scope="col">比較項目</th>{course.candidates.map(c =>
@@ -148,6 +152,7 @@ function App() {
       {result.comparison && <ScoreBreakdown comparison={result.comparison} />}
       <p>安排授課前，仍需確認聘任資格、教師意願、授課負荷與時段。</p>
     </section>}
+    <AgentPanel />
     <details className="research"><summary>開課規劃與研究背景</summary><ResearchContext /></details>
   </main>;
 }

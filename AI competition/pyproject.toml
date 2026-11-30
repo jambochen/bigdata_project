@@ -21,6 +21,9 @@ reports = [
 notebook = [
     "ipykernel>=6.29,<8",
 ]
+agent = [
+    "agent-framework-foundry-local>=1.0.0b261106",
+]
 
 [tool.uv]
 package = false

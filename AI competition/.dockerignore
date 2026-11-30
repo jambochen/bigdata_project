@@ -1,0 +1,14 @@
+.venv
+.env
+.env.*
+!.env.example
+outputs
+tmp
+local_archive
+frontend/node_modules
+frontend/dist
+**/__pycache__
+*.csv
+*.pbix
+*.onnx
+*.gguf

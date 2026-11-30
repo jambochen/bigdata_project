@@ -16,6 +16,7 @@ import uuid
 import pandas as pd
 
 from recommend_teachers import TERMS, rank_teachers
+from powerbi_course_display import add_course_measure, set_read_only_course
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public_demo"
@@ -65,12 +66,12 @@ def fictional_offerings() -> list[dict]:
     return rows
 
 
-def build_cases(rows: list[dict]) -> list[dict]:
+def build_cases(rows: list[dict], *, include_all=False) -> list[dict]:
     frame = pd.DataFrame(rows)
     with TemporaryDirectory(prefix="fictional-teacher-demo-") as temp:
         options = argparse.Namespace(required_only=True, course_code=None, output_dir=Path(temp))
         with contextlib.redirect_stdout(io.StringIO()):
-            ranked = rank_teachers(options, frame.copy())
+            ranked = rank_teachers(options, frame.copy(), include_all=include_all)
     cases = []
     for code in sorted({r["course_code"] for r in ranked}):
         selected = sorted((r for r in ranked if r["course_code"] == code), key=lambda r: r["rank"])
@@ -89,7 +90,10 @@ def build_cases(rows: list[dict]) -> list[dict]:
                 "scores": {name: result[col] for name, col in SCORE_COLUMNS.items()},
                 "total_score": result["score_0_to_100"], "evidence": evidence,
             })
-        cases.append({"course_code": code, "version": VERSION, "candidates": candidates})
+        case = {"course_code": code, "version": VERSION, "candidates": candidates}
+        if include_all:
+            case["candidate_pool_complete"] = True
+        cases.append(case)
     return cases
 
 
@@ -164,8 +168,10 @@ def build_model(destination: Path, tables: dict):
         relationships.append({"name": str(uuid.uuid5(uuid.NAMESPACE_URL, f"fictional:{child}:{parent}")),
             "fromTable": child, "fromColumn": key, "toTable": parent, "toColumn": key,
             "crossFilteringBehavior": "oneDirection"})
-    save(semantic / "model.bim", {"compatibilityLevel": 1567, "model": {"culture": "zh-TW",
-        "defaultPowerBIDataSourceVersion": "powerBI_V3", "tables": definitions, "relationships": relationships}})
+    model = {"compatibilityLevel": 1567, "model": {"culture": "zh-TW",
+        "defaultPowerBIDataSourceVersion": "powerBI_V3", "tables": definitions, "relationships": relationships}}
+    add_course_measure(model)
+    save(semantic / "model.bim", model)
 
 
 def lit(value):
@@ -277,6 +283,7 @@ def build(destination: Path = PUBLIC):
         save(destination / f"data/{name}.json", records)
     build_model(destination, tables)
     build_report(destination)
+    set_read_only_course(destination / "EMI_Public.Report", "Selector")
     audit = {"data_source": VERSION, "source": "hand-authored fictional scenarios; no real data read",
         "scoring": "src/recommend_teachers.py::rank_teachers (same five-component rules)",
         "term_order": TERMS, "source_offerings": len(rows), "courses": len(cases),

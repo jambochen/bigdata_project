@@ -9,7 +9,8 @@ COPY --from=ghcr.io/astral-sh/uv:0.9.18 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
-COPY backend/app.py backend/case.json ./backend/
+COPY backend/ ./backend/
+COPY public_demo/agent_cases/ ./public_demo/agent_cases/
 RUN useradd --create-home --uid 10001 demo && install -d -o demo -g demo /home/demo/.codex
 USER demo
 ENV CODEX_HOME=/home/demo/.codex

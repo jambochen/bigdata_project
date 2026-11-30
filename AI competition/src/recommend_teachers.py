@@ -1,4 +1,4 @@
-"""Evidence-based teacher shortlisting; no generative Agent is implemented yet.
+"""Deterministic teacher scoring, also used by the single-course Agent tools.
 
 Read-only access to shared research views. Exports stay in this project's outputs.
 """
@@ -39,7 +39,7 @@ def run_teacher(args):
     return rank_teachers(args, evidence)
 
 
-def rank_teachers(args, evidence):
+def rank_teachers(args, evidence, *, include_all=False):
     for col in ["course_code", "course_name", "department_name", "teaching_language_raw", "instructor_name"]:
         evidence[col] = evidence[col].fillna("").str.strip()
     evidence = evidence.loc[evidence.instructor_name.ne("")].copy()
@@ -106,6 +106,7 @@ def rank_teachers(args, evidence):
     cs["term_order"] = cs.term_code.map(TERM_ORDER).fillna(-1).astype(int)
     coverage = []
     top = []
+    full_pool = []
     required_histories = []
     for target_index, target in enumerate(targets.itertuples(index=False)):
         candidate_rows = cs.copy()
@@ -176,6 +177,8 @@ def rank_teachers(args, evidence):
         coverage.append({"course_code": target.course_code, "course_name": target.course_name,
                          "evidence_based_candidates": len(candidates),
                          "at_least_three": int(len(candidates) >= 3)})
+        full_pool.extend({"rank": rank, **candidate}
+                         for rank, candidate in enumerate(candidates, 1))
         for rank, candidate in enumerate(candidates[:3], start=1):
             top.append({"rank": rank, **candidate})
             history = cs.loc[
@@ -228,7 +231,7 @@ def rank_teachers(args, evidence):
              args.output_dir / "teacher_required_history.csv")
     count = sum(row["at_least_three"] for row in coverage)
     print(f"教師推薦完成：{len(coverage)} 個資工系課號；{count} 個有至少三位證據候選人")
-    return top
+    return full_pool if include_all else top
 
 
 def main():

@@ -1,5 +1,20 @@
 # EMI 師資選擇 agent ：以歷年授課紀錄輔助教師候選推薦
 
+## 單門課 Agent 與 SMAA（2026-11-30）
+
+已新增網頁問答入口：選定課程 → 查候選與授課證據 → 分析權重改變時的排名 → 顯示前三名、引用與待確認事項。只做單門課，不做跨課指派。SMAA 使用完整候選池，保留原五構面排序，另列第一名／前三名比例與平均名次；比例不是教師適任機率，權重分布尚未由專家校準。
+
+**預設本機規則流程，不付模型 API 費用。**可選用 Microsoft Agent Framework + Foundry Local 執行本機模型；需要下載模型並使用自己電腦的運算資源。模型失敗會明確回復規則模式，不會轉用 Azure 或其他付費 API。[啟動指令、API、SMAA 假設與驗收](AGENT_SMAA.md)。
+
+```powershell
+uv sync --locked
+$env:AGENT_MODE = 'rules'
+uv run --locked uvicorn backend.app:app --host 127.0.0.1 --port 8000
+# 另一個終端機：cd frontend; npm ci; npm run dev
+```
+
+公開 Agent 使用 `public_demo/agent_cases/` 的完整合成候選池，DEMO101 新增虛構教師 G，與原 Power BI 的六位教師情境分開。真實完整候選另存 `outputs/agent/`，預設關閉 API 存取且不進 Git。Power BI 尚未直接嵌入 Agent；新問答在網頁操作。下方折疊區保留舊 Azure 展示紀錄；現在的摘要預設已改成 local。
+
 ## 公開下載：合成展示版
 
 其他人可直接下載 **[EMI_Public.pbix](public_demo/EMI_Public.pbix)**，在 GitHub 檔案頁按 Download raw file，用 Power BI Desktop 開啟即可操作，不需你的資料庫或金鑰。兩頁已在 Desktop 驗證載入、得分排序與點選教師連動證據。[下載與操作說明](public_demo/README.md)。
@@ -13,7 +28,7 @@ uv run --locked python src/build_public_demo.py
 uv run --locked python -m unittest discover -s src -p test_public_demo.py -v
 ```
 
-目前 Power BI 是查詢報表，完整工具型 Agent 尚待實作。前後端 API、Azure SQL 的關係、OpenAI 串接、embedding、防注入與額度規劃見 **[Agent 與 API 架構](AGENT_API_ARCHITECTURE.md)**。Azure SQL 雲端部署目前未由程式驗證；下方的 SQL Server 與 outputs/ 入口是保留於本機的真實資料版本，與公開版分開。
+目前 Power BI 是查詢報表；單門課工具型 Agent 另見 [Agent 與 SMAA](AGENT_SMAA.md)。前後端 API、Azure SQL 的關係與後續雲端規劃見 **[Agent 與 API 架構](AGENT_API_ARCHITECTURE.md)**。Azure SQL 雲端部署目前未由程式驗證；下方的 SQL Server 與 outputs/ 入口是保留於本機的真實資料版本，與公開版分開。
 
 ## 為何做這個主題
 
@@ -58,7 +73,7 @@ Power BI 作為主要展示與查詢介面，讓承辦人不用操作 Python 或
 | 頁面 | 內容與操作 |
 | --- | --- |
 | 01 課程與候選比較 | 選單一課號，查看候選覆蓋、排名及五構面分數；按「查看推薦」進第二頁 |
-| 02 教師得分與授課證據 | 教師總分橫條由高到低；點教師篩選推薦摘要與授課證據，可返回選課 |
+| 02 教師得分與授課證據 | 唯讀顯示第一頁選定課程；教師總分橫條由高到低，點教師篩選摘要與授課證據，改選課程須返回第一頁 |
 
 ### 更新新版報表
 
@@ -72,18 +87,14 @@ Power BI 作為主要展示與查詢介面，讓承辦人不用操作 Python 或
 
 最後用 Desktop 開啟新版 EMI.pbip 並重新整理。產生器重跑會覆寫對應輸出定義；手動微調後請另存工作副本。報表、教師明細與資料均只留本機，未發布雲端。
 
+目前只保留兩個展示入口：`public_demo/EMI_Public.pbix`（公開合成版）與 `outputs/powerbi_hiring_style/EMI.pbip`（本機真實資料版）。舊的一頁式、早期兩頁式與重複背景圖已清理。前述產生器仍是新版的建置步驟，中繼檔改放被 Git 排除的 `tmp/powerbi_build/`，不再列為獨立展示版本；`Employee Hiring and History.pbix` 是新版重建所需的原始版型，保留於本機。
+
 ## SQL Server 與 Power BI
 
 本機已建立 EMI_Demo 資料庫與 pbi 三表；推薦報表可透過 SQL Server 匯入模式連線。更新入口為 `src/load_powerbi_sqlserver.py`，設定、更新順序與驗收限制見 [SQL Server / Power BI](SQLSERVER_POWERBI.md)。本次僅匯入推薦展示資料，網頁後端仍讀取本機快照，學生資料與原 MySQL 保留。
 
 <details>
-<summary>早期 Power BI 與網頁 Demo 操作紀錄（非目前主要入口）</summary>
-
-## 舊版 Power BI 本機報表專案
-
-執行 `uv run --locked python src/build_powerbi_demo.py`，從真實候選快照建立 `outputs/powerbi/EMI.pbip`。報表包含課程篩選、候選排名及分項、逐筆授課證據、本機事實摘要與待核對條件。資料模型為 Courses → Candidates → Evidence，含真實姓名的 CSV、模型與報表均在被 Git 排除的 outputs/，未發布。
-
-需使用 Power BI Desktop 開啟 EMI.pbip 並重新整理；閱讀版 Power BI App 無法代替 Desktop。已驗證報表 JSON schema、主外鍵與筆數，尚未在 Desktop 驗證版面和點選互動，不能宣稱已完成 PBIX 視覺驗收。詳細操作見本機 outputs/powerbi/開啟與展示.md。資料更新後先重建真實快照，再執行上述產生器。
+<summary>早期網頁 Demo 操作紀錄（非目前主要入口）</summary>
 
 ## 目前本機展示（2026-11-25）
 
@@ -111,7 +122,7 @@ Microsoft × NCU AI 創新應用主題挑戰賽：AI for Better Campus & Life。
 docker compose up --build --wait
 ```
 
-開啟 http://127.0.0.1:8080 。預設提供合成案例與 Azure 說明；先依 AZURE_DEMO.md 設定 .env。缺設定時候選與證據仍可操作，摘要會提示缺少設定。首次建置需連網。結束展示時，在同一目錄執行：
+開啟 http://127.0.0.1:8080 。預設使用本機規則摘要與 SMAA；Azure 為選用的付費服務，設定見 AZURE_DEMO.md。缺設定時候選與證據仍可操作，摘要會提示缺少設定。首次建置需連網。結束展示時，在同一目錄執行：
 
 ```bash
 docker compose down
