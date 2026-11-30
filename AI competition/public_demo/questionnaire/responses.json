@@ -1,0 +1,160 @@
+[
+  {
+    "teacher_id": "PUBLIC-TA",
+    "response_id": "FICTIONAL-SURVEY-A",
+    "synthetic": true,
+    "survey_version": "fictional-emi-survey-v1",
+    "reference_period": "未來一學年（展示情境）",
+    "consent": true,
+    "answers": {
+      "Q1": 5,
+      "Q2": 4,
+      "Q3": 5,
+      "Q4": 4,
+      "Q5": 5,
+      "Q6": 4,
+      "Q7": 4,
+      "Q8": 4,
+      "Q9": 3
+    },
+    "supports": [
+      "ta",
+      "materials"
+    ],
+    "contact_permission": true,
+    "comment": "希望有助教協助討論，教材可提供編修支援。"
+  },
+  {
+    "teacher_id": "PUBLIC-TB",
+    "response_id": "FICTIONAL-SURVEY-B",
+    "synthetic": true,
+    "survey_version": "fictional-emi-survey-v1",
+    "reference_period": "未來一學年（展示情境）",
+    "consent": false,
+    "answers": {},
+    "supports": [],
+    "contact_permission": null,
+    "comment": ""
+  },
+  {
+    "teacher_id": "PUBLIC-TC",
+    "response_id": "FICTIONAL-SURVEY-C",
+    "synthetic": true,
+    "survey_version": "fictional-emi-survey-v1",
+    "reference_period": "未來一學年（展示情境）",
+    "consent": true,
+    "answers": {
+      "Q1": 4,
+      "Q2": 4,
+      "Q3": 4,
+      "Q4": 3,
+      "Q5": 4,
+      "Q6": 3,
+      "Q7": 5,
+      "Q8": 4,
+      "Q9": 4
+    },
+    "supports": [
+      "workload"
+    ],
+    "contact_permission": true,
+    "comment": "需先協調備課時間，再討論開課。"
+  },
+  {
+    "teacher_id": "PUBLIC-TD",
+    "response_id": "FICTIONAL-SURVEY-D",
+    "synthetic": true,
+    "survey_version": "fictional-emi-survey-v1",
+    "reference_period": "未來一學年（展示情境）",
+    "consent": true,
+    "answers": {
+      "Q1": 4,
+      "Q2": 3,
+      "Q3": 4,
+      "Q4": 2,
+      "Q5": 3,
+      "Q6": 2,
+      "Q7": 3,
+      "Q8": 3,
+      "Q9": 4
+    },
+    "supports": [
+      "ta",
+      "training",
+      "workload"
+    ],
+    "contact_permission": false,
+    "comment": "目前不希望收到授課洽詢，願意先參與培訓。"
+  },
+  {
+    "teacher_id": "PUBLIC-TE",
+    "response_id": "FICTIONAL-SURVEY-E",
+    "synthetic": true,
+    "survey_version": "fictional-emi-survey-v1",
+    "reference_period": "未來一學年（展示情境）",
+    "consent": true,
+    "answers": {
+      "Q1": 5,
+      "Q2": 5,
+      "Q3": 4,
+      "Q4": 5,
+      "Q5": 5,
+      "Q6": 4,
+      "Q7": 3,
+      "Q8": 3,
+      "Q9": 3
+    },
+    "supports": [
+      "student_support",
+      "materials"
+    ],
+    "contact_permission": true,
+    "comment": "希望教材與學生語言支援能先到位。"
+  },
+  {
+    "teacher_id": "PUBLIC-TF",
+    "response_id": "FICTIONAL-SURVEY-F",
+    "synthetic": true,
+    "survey_version": "fictional-emi-survey-v1",
+    "reference_period": "未來一學年（展示情境）",
+    "consent": true,
+    "answers": {
+      "Q1": 3,
+      "Q2": 4,
+      "Q3": 3,
+      "Q4": 3,
+      "Q5": 3,
+      "Q6": 4,
+      "Q7": 4,
+      "Q8": 4,
+      "Q9": 5
+    },
+    "supports": [],
+    "contact_permission": null,
+    "comment": "尚未決定是否接受聯繫。"
+  },
+  {
+    "teacher_id": "PUBLIC-TG",
+    "response_id": "FICTIONAL-SURVEY-G",
+    "synthetic": true,
+    "survey_version": "fictional-emi-survey-v1",
+    "reference_period": "未來一學年（展示情境）",
+    "consent": true,
+    "answers": {
+      "Q1": 4,
+      "Q2": 4,
+      "Q3": 5,
+      "Q4": 4,
+      "Q5": 3,
+      "Q7": 4,
+      "Q8": 3,
+      "Q9": 4
+    },
+    "supports": [
+      "ta",
+      "workload"
+    ],
+    "contact_permission": null,
+    "comment": "若有助教並保留備課時間，可再討論。"
+  }
+]

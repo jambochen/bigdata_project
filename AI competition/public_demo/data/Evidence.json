@@ -80,6 +80,26 @@
     "Teacher": "示例教師 C"
   },
   {
+    "CandidateKey": "DEMO101|PUBLIC-TG",
+    "EvidenceID": "PUBLIC-O0026",
+    "Term": "1131",
+    "CourseCode": "DEMO101",
+    "Course": "資料結構基礎",
+    "Language": "國語",
+    "FormalEMI": "未知",
+    "Teacher": "示例教師 G"
+  },
+  {
+    "CandidateKey": "DEMO101|PUBLIC-TG",
+    "EvidenceID": "PUBLIC-O0027",
+    "Term": "1151",
+    "CourseCode": "DEMO101",
+    "Course": "資料結構基礎",
+    "Language": "英語",
+    "FormalEMI": "未知",
+    "Teacher": "示例教師 G"
+  },
+  {
     "CandidateKey": "DEMO101|PUBLIC-TB",
     "EvidenceID": "PUBLIC-O0006",
     "Term": "1061",

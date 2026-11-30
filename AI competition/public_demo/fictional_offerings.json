@@ -298,5 +298,29 @@
     "teaching_language_raw": "國語",
     "formal_emi_status": "unknown",
     "instructor_name": "示例教師 F"
+  },
+  {
+    "offering_id": "PUBLIC-O0026",
+    "term_code": "1131",
+    "course_code": "DEMO101",
+    "course_name": "資料結構基礎",
+    "department_name": "資訊工程學系",
+    "course_attribute": "必修",
+    "degree_level": "學士班",
+    "teaching_language_raw": "國語",
+    "formal_emi_status": "unknown",
+    "instructor_name": "示例教師 G"
+  },
+  {
+    "offering_id": "PUBLIC-O0027",
+    "term_code": "1151",
+    "course_code": "DEMO101",
+    "course_name": "資料結構基礎",
+    "department_name": "資訊工程學系",
+    "course_attribute": "必修",
+    "degree_level": "學士班",
+    "teaching_language_raw": "英語",
+    "formal_emi_status": "unknown",
+    "instructor_name": "示例教師 G"
   }
 ]

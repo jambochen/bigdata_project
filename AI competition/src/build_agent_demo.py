@@ -9,12 +9,7 @@ def build(destination=None):
     destination = destination or Path(__file__).resolve().parents[1] / "public_demo/agent_cases"
     destination.mkdir(parents=True, exist_ok=True)
     rows = fictional_offerings()
-    # Extend only the Agent example so top-three acceptability is nontrivial.
-    # G is newly invented, not a disguised real instructor. PBIX stays unchanged.
-    for index, (term, language) in enumerate([("1131", "國語"), ("1151", "英語")], 1):
-        rows.append({**rows[0], "offering_id": f"PUBLIC-AGENT-G{index}",
-                     "term_code": term, "instructor_name": "示例教師 G",
-                     "teaching_language_raw": language, "formal_emi_status": "unknown"})
+    # Power BI and Agent now share this exact invented full pool and evidence IDs.
     cases = build_cases(rows, include_all=True)
     for case in cases:
         (destination / f"{case['course_code']}.json").write_text(

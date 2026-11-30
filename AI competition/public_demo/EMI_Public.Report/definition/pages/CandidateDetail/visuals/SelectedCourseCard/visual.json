@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "SelectedCourseCard",
   "position": {
-    "x": 24,
-    "y": 83,
-    "width": 260,
+    "x": 35,
+    "y": 80,
+    "width": 280,
     "height": 105,
     "z": 5,
     "tabOrder": 0

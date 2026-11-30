@@ -16,7 +16,7 @@ class PowerBIResearchTests(unittest.TestCase):
             root = Path(temp)
             build(root)
             model = json.loads((root / "EMI_Public.SemanticModel/model.bim").read_text(encoding="utf-8"))
-            self.assertEqual(len(model["model"]["tables"]), 7)
+            self.assertEqual(len(model["model"]["tables"]), 9)
             original = json.loads((root / "data/Candidates.json").read_text(encoding="utf-8"))
             fit = json.loads((root / "data/ResearchFit.json").read_text(encoding="utf-8"))
             trials = json.loads((root / "data/ResearchTrials.json").read_text(encoding="utf-8"))

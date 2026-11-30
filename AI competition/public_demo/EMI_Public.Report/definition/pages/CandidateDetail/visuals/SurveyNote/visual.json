@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "SurveyNote",
+  "position": {
+    "x": 350,
+    "y": 632,
+    "width": 880,
+    "height": 36,
+    "z": 4,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "問卷與回答完全虛構，未驗證信效度；缺答不補零，三構面不加入授課總分。",
+                    "textStyle": {
+                      "fontFamily": "Microsoft JhengHei",
+                      "fontSize": "11pt",
+                      "color": "#243746"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

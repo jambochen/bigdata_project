@@ -135,13 +135,13 @@ class ResearchApiTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(private.status_code, 403)
             self.assertEqual((await client.post("/api/teachers/A/courses", json={})).status_code, 404)
 
-    async def test_existing_agent_includes_fit_without_changing_score(self):
+    async def test_evidence_workflow_preserves_score_without_llm(self):
         app = create_app(DemoRepository(), LocalProvider())
-        with patch.dict(os.environ, {"AGENT_MODE": "rules"}):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
-                data = (await client.post("/api/agent/chat", json={"course_code": "DEMO101", "message": "推薦"})).json()
-        self.assertTrue(data["candidates"][0]["research_fit"] is not None)
-        self.assertEqual(data["candidates"][0]["baseline_score"], 84.07)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            data = (await client.post('/api/assistant/evidence', json={'course_code':'DEMO101'})).json()
+        self.assertEqual(data['mode'], 'rules')
+        self.assertIsNone(data['smaa'])
+        self.assertEqual(data['candidates'][0]['score'], 84.07)
 
 
 if __name__ == "__main__":

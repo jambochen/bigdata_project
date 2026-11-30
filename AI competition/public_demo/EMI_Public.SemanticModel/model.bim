@@ -35,7 +35,7 @@
               "expression": [
                 "let",
                 "    Source = #table({\"CourseCode\", \"CandidateCount\", \"Coverage\"}, {",
-                "        {\"DEMO101\", 3, \"合成示例：足三人\"},\n        {\"DEMO201\", 3, \"合成示例：足三人\"},\n        {\"DEMO301\", 3, \"合成示例：足三人\"},\n        {\"DEMO401\", 1, \"合成示例：不足三人\"}",
+                "        {\"DEMO101\", 4, \"合成示例：足三人\"},\n        {\"DEMO201\", 3, \"合成示例：足三人\"},\n        {\"DEMO301\", 3, \"合成示例：足三人\"},\n        {\"DEMO401\", 1, \"合成示例：不足三人\"}",
                 "    }),",
                 "    Typed = Table.TransformColumnTypes(Source, {{\"CourseCode\", type text}, {\"CandidateCount\", Int64.Type}, {\"Coverage\", type text}})",
                 "in",
@@ -136,7 +136,7 @@
               "expression": [
                 "let",
                 "    Source = #table({\"CandidateKey\", \"CourseCode\", \"Rank\", \"Teacher\", \"TotalScore\", \"SameCourseScore\", \"EMIScore\", \"EnglishScore\", \"RelatedScore\", \"RecencyScore\", \"Summary\", \"Review\"}, {",
-                "        {\"DEMO101|PUBLIC-TA\", \"DEMO101\", 1, \"示例教師 A\", 84.22, 29.0, 26.67, 12.0, 7.05, 9.5, \"完全虛構。此課 3 班；英語 5 班；正式 EMI 5 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO101|PUBLIC-TC\", \"DEMO101\", 2, \"示例教師 C\", 47.33, 14.67, 16.67, 7.0, 0.0, 9.0, \"完全虛構。此課 1 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO101|PUBLIC-TB\", \"DEMO101\", 3, \"示例教師 B\", 37.89, 25.0, 0.0, 1.0, 5.39, 6.5, \"完全虛構。此課 3 班；英語 1 班；正式 EMI 0 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO201|PUBLIC-TC\", \"DEMO201\", 1, \"示例教師 C\", 65.67, 22.33, 23.33, 11.0, 0.0, 9.0, \"完全虛構。此課 2 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO201|PUBLIC-TD\", \"DEMO201\", 2, \"示例教師 D\", 57.04, 28.5, 10.0, 3.0, 5.54, 10.0, \"完全虛構。此課 3 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO201|PUBLIC-TE\", \"DEMO201\", 3, \"示例教師 E\", 30.83, 12.67, 6.67, 2.0, 0.0, 9.5, \"完全虛構。此課 1 班；英語 2 班；正式 EMI 2 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO301|PUBLIC-TE\", \"DEMO301\", 1, \"示例教師 E\", 62.33, 22.83, 20.0, 10.0, 0.0, 9.5, \"完全虛構。此課 2 班；英語 2 班；正式 EMI 2 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO301|PUBLIC-TD\", \"DEMO301\", 2, \"示例教師 D\", 30.36, 0.0, 10.0, 3.0, 7.36, 10.0, \"完全虛構。此課 0 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO301|PUBLIC-TB\", \"DEMO301\", 3, \"示例教師 B\", 27.33, 19.83, 0.0, 1.0, 0.0, 6.5, \"完全虛構。此課 2 班；英語 1 班；正式 EMI 0 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO401|PUBLIC-TF\", \"DEMO401\", 1, \"示例教師 F\", 33.33, 23.33, 0.0, 0.0, 0.0, 10.0, \"完全虛構。此課 2 班；英語 0 班；正式 EMI 0 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"}",
+                "        {\"DEMO101|PUBLIC-TA\", \"DEMO101\", 1, \"示例教師 A\", 84.07, 29.0, 26.67, 12.0, 6.9, 9.5, \"完全虛構。此課 3 班；英語 5 班；正式 EMI 5 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO101|PUBLIC-TC\", \"DEMO101\", 2, \"示例教師 C\", 47.33, 14.67, 16.67, 7.0, 0.0, 9.0, \"完全虛構。此課 1 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO101|PUBLIC-TG\", \"DEMO101\", 3, \"示例教師 G\", 38.33, 23.33, 0.0, 5.0, 0.0, 10.0, \"完全虛構。此課 2 班；英語 1 班；正式 EMI 0 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO101|PUBLIC-TB\", \"DEMO101\", 4, \"示例教師 B\", 37.73, 25.0, 0.0, 1.0, 5.23, 6.5, \"完全虛構。此課 3 班；英語 1 班；正式 EMI 0 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO201|PUBLIC-TC\", \"DEMO201\", 1, \"示例教師 C\", 65.67, 22.33, 23.33, 11.0, 0.0, 9.0, \"完全虛構。此課 2 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO201|PUBLIC-TD\", \"DEMO201\", 2, \"示例教師 D\", 57.07, 28.5, 10.0, 3.0, 5.57, 10.0, \"完全虛構。此課 3 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO201|PUBLIC-TE\", \"DEMO201\", 3, \"示例教師 E\", 30.83, 12.67, 6.67, 2.0, 0.0, 9.5, \"完全虛構。此課 1 班；英語 2 班；正式 EMI 2 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO301|PUBLIC-TE\", \"DEMO301\", 1, \"示例教師 E\", 62.33, 22.83, 20.0, 10.0, 0.0, 9.5, \"完全虛構。此課 2 班；英語 2 班；正式 EMI 2 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO301|PUBLIC-TD\", \"DEMO301\", 2, \"示例教師 D\", 30.4, 0.0, 10.0, 3.0, 7.4, 10.0, \"完全虛構。此課 0 班；英語 3 班；正式 EMI 3 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO301|PUBLIC-TB\", \"DEMO301\", 3, \"示例教師 B\", 27.33, 19.83, 0.0, 1.0, 0.0, 6.5, \"完全虛構。此課 2 班；英語 1 班；正式 EMI 0 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"},\n        {\"DEMO401|PUBLIC-TF\", \"DEMO401\", 1, \"示例教師 F\", 33.33, 23.33, 0.0, 0.0, 0.0, 10.0, \"完全虛構。此課 2 班；英語 0 班；正式 EMI 0 班。分數由五構面規則計算。\", \"合成展示，非真實推薦。聘任、意願、負荷與時段均未知；不得解讀為教學品質。\"}",
                 "    }),",
                 "    Typed = Table.TransformColumnTypes(Source, {{\"CandidateKey\", type text}, {\"CourseCode\", type text}, {\"Rank\", Int64.Type}, {\"Teacher\", type text}, {\"TotalScore\", type number}, {\"SameCourseScore\", type number}, {\"EMIScore\", type number}, {\"EnglishScore\", type number}, {\"RelatedScore\", type number}, {\"RecencyScore\", type number}, {\"Summary\", type text}, {\"Review\", type text}})",
                 "in",
@@ -214,7 +214,7 @@
               "expression": [
                 "let",
                 "    Source = #table({\"CandidateKey\", \"EvidenceID\", \"Term\", \"CourseCode\", \"Course\", \"Language\", \"FormalEMI\", \"Teacher\"}, {",
-                "        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0001\", \"1091\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0002\", \"1111\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0004\", \"1122\", \"DEMO111\", \"資料結構實作\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0003\", \"1141\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0005\", \"1142\", \"DEMO111\", \"資料結構實作\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TC\", \"PUBLIC-O0011\", \"1121\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO101|PUBLIC-TC\", \"PUBLIC-O0010\", \"1131\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO101|PUBLIC-TC\", \"PUBLIC-O0012\", \"1141\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0006\", \"1061\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0007\", \"1081\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0020\", \"1092\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0008\", \"1101\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0009\", \"1112\", \"DEMO111\", \"資料結構實作\", \"英語\", \"未知\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0021\", \"1112\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO201|PUBLIC-TC\", \"PUBLIC-O0011\", \"1121\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO201|PUBLIC-TC\", \"PUBLIC-O0010\", \"1131\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO201|PUBLIC-TC\", \"PUBLIC-O0012\", \"1141\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0013\", \"1082\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0014\", \"1102\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0022\", \"1131\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0015\", \"1132\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0016\", \"1142\", \"DEMO211\", \"系統架構實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0023\", \"1151\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TE\", \"PUBLIC-O0017\", \"1111\", \"DEMO201\", \"系統架構概論\", \"國語\", \"未知\", \"示例教師 E\"},\n        {\"DEMO201|PUBLIC-TE\", \"PUBLIC-O0018\", \"1122\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO201|PUBLIC-TE\", \"PUBLIC-O0019\", \"1142\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TE\", \"PUBLIC-O0017\", \"1111\", \"DEMO201\", \"系統架構概論\", \"國語\", \"未知\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TE\", \"PUBLIC-O0018\", \"1122\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TE\", \"PUBLIC-O0019\", \"1142\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0013\", \"1082\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0014\", \"1102\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0022\", \"1131\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0015\", \"1132\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0016\", \"1142\", \"DEMO211\", \"系統架構實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0023\", \"1151\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0006\", \"1061\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0007\", \"1081\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0020\", \"1092\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0008\", \"1101\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0009\", \"1112\", \"DEMO111\", \"資料結構實作\", \"英語\", \"未知\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0021\", \"1112\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO401|PUBLIC-TF\", \"PUBLIC-O0024\", \"1132\", \"DEMO401\", \"量子運算入門\", \"國語\", \"未知\", \"示例教師 F\"},\n        {\"DEMO401|PUBLIC-TF\", \"PUBLIC-O0025\", \"1151\", \"DEMO401\", \"量子運算入門\", \"國語\", \"未知\", \"示例教師 F\"}",
+                "        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0001\", \"1091\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0002\", \"1111\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0004\", \"1122\", \"DEMO111\", \"資料結構實作\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0003\", \"1141\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TA\", \"PUBLIC-O0005\", \"1142\", \"DEMO111\", \"資料結構實作\", \"英語\", \"是\", \"示例教師 A\"},\n        {\"DEMO101|PUBLIC-TC\", \"PUBLIC-O0011\", \"1121\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO101|PUBLIC-TC\", \"PUBLIC-O0010\", \"1131\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO101|PUBLIC-TC\", \"PUBLIC-O0012\", \"1141\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO101|PUBLIC-TG\", \"PUBLIC-O0026\", \"1131\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"未知\", \"示例教師 G\"},\n        {\"DEMO101|PUBLIC-TG\", \"PUBLIC-O0027\", \"1151\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"未知\", \"示例教師 G\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0006\", \"1061\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0007\", \"1081\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0020\", \"1092\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0008\", \"1101\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0009\", \"1112\", \"DEMO111\", \"資料結構實作\", \"英語\", \"未知\", \"示例教師 B\"},\n        {\"DEMO101|PUBLIC-TB\", \"PUBLIC-O0021\", \"1112\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO201|PUBLIC-TC\", \"PUBLIC-O0011\", \"1121\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO201|PUBLIC-TC\", \"PUBLIC-O0010\", \"1131\", \"DEMO101\", \"資料結構基礎\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO201|PUBLIC-TC\", \"PUBLIC-O0012\", \"1141\", \"DEMO201\", \"系統架構概論\", \"英語\", \"是\", \"示例教師 C\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0013\", \"1082\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0014\", \"1102\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0022\", \"1131\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0015\", \"1132\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0016\", \"1142\", \"DEMO211\", \"系統架構實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TD\", \"PUBLIC-O0023\", \"1151\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO201|PUBLIC-TE\", \"PUBLIC-O0017\", \"1111\", \"DEMO201\", \"系統架構概論\", \"國語\", \"未知\", \"示例教師 E\"},\n        {\"DEMO201|PUBLIC-TE\", \"PUBLIC-O0018\", \"1122\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO201|PUBLIC-TE\", \"PUBLIC-O0019\", \"1142\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TE\", \"PUBLIC-O0017\", \"1111\", \"DEMO201\", \"系統架構概論\", \"國語\", \"未知\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TE\", \"PUBLIC-O0018\", \"1122\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TE\", \"PUBLIC-O0019\", \"1142\", \"DEMO301\", \"網路通訊基礎\", \"英語\", \"是\", \"示例教師 E\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0013\", \"1082\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0014\", \"1102\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0022\", \"1131\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0015\", \"1132\", \"DEMO201\", \"系統架構概論\", \"國語\", \"否\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0016\", \"1142\", \"DEMO211\", \"系統架構實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TD\", \"PUBLIC-O0023\", \"1151\", \"DEMO311\", \"網路通訊實作\", \"英語\", \"是\", \"示例教師 D\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0006\", \"1061\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0007\", \"1081\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0020\", \"1092\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0008\", \"1101\", \"DEMO101\", \"資料結構基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0009\", \"1112\", \"DEMO111\", \"資料結構實作\", \"英語\", \"未知\", \"示例教師 B\"},\n        {\"DEMO301|PUBLIC-TB\", \"PUBLIC-O0021\", \"1112\", \"DEMO301\", \"網路通訊基礎\", \"國語\", \"否\", \"示例教師 B\"},\n        {\"DEMO401|PUBLIC-TF\", \"PUBLIC-O0024\", \"1132\", \"DEMO401\", \"量子運算入門\", \"國語\", \"未知\", \"示例教師 F\"},\n        {\"DEMO401|PUBLIC-TF\", \"PUBLIC-O0025\", \"1151\", \"DEMO401\", \"量子運算入門\", \"國語\", \"未知\", \"示例教師 F\"}",
                 "    }),",
                 "    Typed = Table.TransformColumnTypes(Source, {{\"CandidateKey\", type text}, {\"EvidenceID\", type text}, {\"Term\", type text}, {\"CourseCode\", type text}, {\"Course\", type text}, {\"Language\", type text}, {\"FormalEMI\", type text}, {\"Teacher\", type text}})",
                 "in",
@@ -222,7 +222,8 @@
               ]
             }
           }
-        ]
+        ],
+        "measures": []
       },
       {
         "name": "ResearchFit",
@@ -304,7 +305,7 @@
               "expression": [
                 "let",
                 "    Source = #table({\"CandidateKey\", \"CourseCode\", \"Teacher\", \"FitText\", \"ResearchRaw\", \"ResearchDisplay\", \"MatchedTopics\", \"SourceURL\", \"CollectedAt\", \"IdentityStatus\", \"Note\"}, {",
-                "        {\"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", \"0.349\", \"Data structures；Algorithms；Programming languages\", \"Data structures；Algorithms；Programming languages\", \"演算法、資料結構\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", \"0.065\", \"Computer architecture；Operating systems；Virtual machines\", \"Computer architecture；Operating systems；Virtual machines\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", \"0.060\", \"Software engineering；Distributed systems；Cloud computing\", \"Software engineering；Distributed systems；Cloud computing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", \"0.698\", \"Computer architecture；Operating systems；Virtual machines\", \"Computer architecture；Operating systems；Virtual machines\", \"作業系統、計算機架構\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", \"0.076\", \"Computer networks；Network security；Embedded systems\", \"Computer networks；Network security；Embedded systems\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", \"0.048\", \"Wireless networks；Internet of Things；Routing\", \"Wireless networks；Internet of Things；Routing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", \"0.336\", \"Wireless networks；Internet of Things；Routing\", \"Wireless networks；Internet of Things；Routing\", \"網路通訊\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", \"0.536\", \"Computer networks；Network security；Embedded systems\", \"Computer networks；Network security；Embedded systems\", \"網路通訊、資訊安全\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", \"0.066\", \"Software engineering；Distributed systems；Cloud computing\", \"Software engineering；Distributed systems；Cloud computing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", \"0.789\", \"Quantum computing；Quantum algorithms\", \"Quantum computing；Quantum algorithms\", \"演算法、量子運算\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"}",
+                "        {\"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", \"0.349\", \"Data structures；Algorithms；Programming languages\", \"Data structures；Algorithms；Programming languages\", \"演算法、資料結構\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", \"0.065\", \"Computer architecture；Operating systems；Virtual machines\", \"Computer architecture；Operating systems；Virtual machines\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO101|PUBLIC-TG\", \"DEMO101\", \"示例教師 G\", \"0.478\", \"Data structures；Algorithms\", \"Data structures；Algorithms\", \"演算法、資料結構\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", \"0.060\", \"Software engineering；Distributed systems；Cloud computing\", \"Software engineering；Distributed systems；Cloud computing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", \"0.698\", \"Computer architecture；Operating systems；Virtual machines\", \"Computer architecture；Operating systems；Virtual machines\", \"作業系統、計算機架構\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", \"0.076\", \"Computer networks；Network security；Embedded systems\", \"Computer networks；Network security；Embedded systems\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", \"0.048\", \"Wireless networks；Internet of Things；Routing\", \"Wireless networks；Internet of Things；Routing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", \"0.336\", \"Wireless networks；Internet of Things；Routing\", \"Wireless networks；Internet of Things；Routing\", \"網路通訊\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", \"0.536\", \"Computer networks；Network security；Embedded systems\", \"Computer networks；Network security；Embedded systems\", \"網路通訊、資訊安全\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"},\n        {\"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", \"0.066\", \"Software engineering；Distributed systems；Cloud computing\", \"Software engineering；Distributed systems；Cloud computing\", \"未確認領域交集\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"未見可辨識領域交集；數值只反映字元文字重疊，不能推定不適任。\"},\n        {\"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", \"0.789\", \"Quantum computing；Quantum algorithms\", \"Quantum computing；Quantum algorithms\", \"演算法、量子運算\", \"\", \"合成示例／日期未知\", \"完全虛構示例\", \"文字契合不代表授課能力或意願。\"}",
                 "    }),",
                 "    Typed = Table.TransformColumnTypes(Source, {{\"CandidateKey\", type text}, {\"CourseCode\", type text}, {\"Teacher\", type text}, {\"FitText\", type text}, {\"ResearchRaw\", type text}, {\"ResearchDisplay\", type text}, {\"MatchedTopics\", type text}, {\"SourceURL\", type text}, {\"CollectedAt\", type text}, {\"IdentityStatus\", type text}, {\"Note\", type text}})",
                 "in",
@@ -312,7 +313,8 @@
               ]
             }
           }
-        ]
+        ],
+        "measures": []
       },
       {
         "name": "ResearchTrials",
@@ -381,7 +383,7 @@
               "expression": [
                 "let",
                 "    Source = #table({\"TrialKey\", \"CandidateKey\", \"CourseCode\", \"Teacher\", \"ARank\", \"WeightLabel\", \"BScore\", \"BRank\", \"BTop3\"}, {",
-                "        {\"DEMO101|PUBLIC-TA|5\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"5%\", 81.75, 1, 1.0},\n        {\"DEMO101|PUBLIC-TA|10\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"10%\", 79.29, 1, 1.0},\n        {\"DEMO101|PUBLIC-TA|15\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"15%\", 76.82, 1, 1.0},\n        {\"DEMO101|PUBLIC-TC|5\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"5%\", 45.3, 2, 1.0},\n        {\"DEMO101|PUBLIC-TC|10\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"10%\", 43.26, 2, 1.0},\n        {\"DEMO101|PUBLIC-TC|15\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"15%\", 41.22, 2, 1.0},\n        {\"DEMO101|PUBLIC-TB|5\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 3, \"5%\", 36.3, 3, 1.0},\n        {\"DEMO101|PUBLIC-TB|10\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 3, \"10%\", 34.71, 3, 1.0},\n        {\"DEMO101|PUBLIC-TB|15\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 3, \"15%\", 33.11, 3, 1.0},\n        {\"DEMO201|PUBLIC-TC|5\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"5%\", 65.87, 1, 1.0},\n        {\"DEMO201|PUBLIC-TC|10\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"10%\", 66.08, 1, 1.0},\n        {\"DEMO201|PUBLIC-TC|15\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"15%\", 66.29, 1, 1.0},\n        {\"DEMO201|PUBLIC-TD|5\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"5%\", 54.57, 2, 1.0},\n        {\"DEMO201|PUBLIC-TD|10\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"10%\", 52.09, 2, 1.0},\n        {\"DEMO201|PUBLIC-TD|15\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"15%\", 49.62, 2, 1.0},\n        {\"DEMO201|PUBLIC-TE|5\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"5%\", 29.54, 3, 1.0},\n        {\"DEMO201|PUBLIC-TE|10\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"10%\", 28.24, 3, 1.0},\n        {\"DEMO201|PUBLIC-TE|15\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"15%\", 26.94, 3, 1.0},\n        {\"DEMO301|PUBLIC-TE|5\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"5%\", 60.89, 1, 1.0},\n        {\"DEMO301|PUBLIC-TE|10\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"10%\", 59.46, 1, 1.0},\n        {\"DEMO301|PUBLIC-TE|15\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"15%\", 58.02, 1, 1.0},\n        {\"DEMO301|PUBLIC-TD|5\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"5%\", 31.52, 2, 1.0},\n        {\"DEMO301|PUBLIC-TD|10\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"10%\", 32.68, 2, 1.0},\n        {\"DEMO301|PUBLIC-TD|15\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"15%\", 33.84, 2, 1.0},\n        {\"DEMO301|PUBLIC-TB|5\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"5%\", 26.29, 3, 1.0},\n        {\"DEMO301|PUBLIC-TB|10\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"10%\", 25.26, 3, 1.0},\n        {\"DEMO301|PUBLIC-TB|15\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"15%\", 24.22, 3, 1.0},\n        {\"DEMO401|PUBLIC-TF|5\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"5%\", 35.61, 1, 1.0},\n        {\"DEMO401|PUBLIC-TF|10\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"10%\", 37.88, 1, 1.0},\n        {\"DEMO401|PUBLIC-TF|15\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"15%\", 40.16, 1, 1.0}",
+                "        {\"DEMO101|PUBLIC-TA|5\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"5%\", 81.61, 1, 1.0},\n        {\"DEMO101|PUBLIC-TA|10\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"10%\", 79.15, 1, 1.0},\n        {\"DEMO101|PUBLIC-TA|15\", \"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", 1, \"15%\", 76.7, 1, 1.0},\n        {\"DEMO101|PUBLIC-TC|5\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"5%\", 45.3, 2, 0.9698},\n        {\"DEMO101|PUBLIC-TC|10\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"10%\", 43.26, 2, 0.96},\n        {\"DEMO101|PUBLIC-TC|15\", \"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", 2, \"15%\", 41.22, 2, 0.9568},\n        {\"DEMO101|PUBLIC-TG|5\", \"DEMO101|PUBLIC-TG\", \"DEMO101\", \"示例教師 G\", 3, \"5%\", 38.8, 3, 0.856},\n        {\"DEMO101|PUBLIC-TG|10\", \"DEMO101|PUBLIC-TG\", \"DEMO101\", \"示例教師 G\", 3, \"10%\", 39.27, 3, 0.9768},\n        {\"DEMO101|PUBLIC-TG|15\", \"DEMO101|PUBLIC-TG\", \"DEMO101\", \"示例教師 G\", 3, \"15%\", 39.74, 3, 0.999},\n        {\"DEMO101|PUBLIC-TB|5\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 4, \"5%\", 36.15, 4, 0.1742},\n        {\"DEMO101|PUBLIC-TB|10\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 4, \"10%\", 34.56, 4, 0.0632},\n        {\"DEMO101|PUBLIC-TB|15\", \"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", 4, \"15%\", 32.98, 4, 0.0442},\n        {\"DEMO201|PUBLIC-TC|5\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"5%\", 65.87, 1, 1.0},\n        {\"DEMO201|PUBLIC-TC|10\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"10%\", 66.08, 1, 1.0},\n        {\"DEMO201|PUBLIC-TC|15\", \"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", 1, \"15%\", 66.29, 1, 1.0},\n        {\"DEMO201|PUBLIC-TD|5\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"5%\", 54.59, 2, 1.0},\n        {\"DEMO201|PUBLIC-TD|10\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"10%\", 52.12, 2, 1.0},\n        {\"DEMO201|PUBLIC-TD|15\", \"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", 2, \"15%\", 49.64, 2, 1.0},\n        {\"DEMO201|PUBLIC-TE|5\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"5%\", 29.54, 3, 1.0},\n        {\"DEMO201|PUBLIC-TE|10\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"10%\", 28.24, 3, 1.0},\n        {\"DEMO201|PUBLIC-TE|15\", \"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", 3, \"15%\", 26.94, 3, 1.0},\n        {\"DEMO301|PUBLIC-TE|5\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"5%\", 60.89, 1, 1.0},\n        {\"DEMO301|PUBLIC-TE|10\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"10%\", 59.46, 1, 1.0},\n        {\"DEMO301|PUBLIC-TE|15\", \"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", 1, \"15%\", 58.02, 1, 1.0},\n        {\"DEMO301|PUBLIC-TD|5\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"5%\", 31.56, 2, 1.0},\n        {\"DEMO301|PUBLIC-TD|10\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"10%\", 32.72, 2, 1.0},\n        {\"DEMO301|PUBLIC-TD|15\", \"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", 2, \"15%\", 33.88, 2, 1.0},\n        {\"DEMO301|PUBLIC-TB|5\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"5%\", 26.29, 3, 1.0},\n        {\"DEMO301|PUBLIC-TB|10\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"10%\", 25.26, 3, 1.0},\n        {\"DEMO301|PUBLIC-TB|15\", \"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", 3, \"15%\", 24.22, 3, 1.0},\n        {\"DEMO401|PUBLIC-TF|5\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"5%\", 35.61, 1, 1.0},\n        {\"DEMO401|PUBLIC-TF|10\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"10%\", 37.88, 1, 1.0},\n        {\"DEMO401|PUBLIC-TF|15\", \"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", 1, \"15%\", 40.16, 1, 1.0}",
                 "    }),",
                 "    Typed = Table.TransformColumnTypes(Source, {{\"TrialKey\", type text}, {\"CandidateKey\", type text}, {\"CourseCode\", type text}, {\"Teacher\", type text}, {\"ARank\", Int64.Type}, {\"WeightLabel\", type text}, {\"BScore\", type number}, {\"BRank\", Int64.Type}, {\"BTop3\", type number}})",
                 "in",
@@ -428,7 +430,8 @@
               ]
             }
           }
-        ]
+        ],
+        "measures": []
       },
       {
         "name": "ResearchStatus",
@@ -455,7 +458,7 @@
               "expression": [
                 "let",
                 "    Source = #table({\"CourseCode\", \"StatusText\"}, {",
-                "        {\"DEMO101\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO201\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO301\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO401\", \"完全虛構；完整池 1 位；B 為研究權重試驗，不更動原推薦。\"}",
+                "        {\"DEMO101\", \"完全虛構；完整池 4 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO201\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO301\", \"完全虛構；完整池 3 位；B 為研究權重試驗，不更動原推薦。\"},\n        {\"DEMO401\", \"完全虛構；完整池 1 位；B 為研究權重試驗，不更動原推薦。\"}",
                 "    }),",
                 "    Typed = Table.TransformColumnTypes(Source, {{\"CourseCode\", type text}, {\"StatusText\", type text}})",
                 "in",
@@ -470,6 +473,186 @@
             "expression": "IF(HASONEVALUE(Courses[CourseCode]), SELECTEDVALUE(ResearchStatus[StatusText]), \"請第一頁選擇單一課程\")"
           }
         ]
+      },
+      {
+        "name": "ScenarioEvidence",
+        "columns": [
+          {
+            "name": "CandidateKey",
+            "sourceColumn": "CandidateKey",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Teacher",
+            "sourceColumn": "Teacher",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Comparison",
+            "sourceColumn": "Comparison",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EvidenceIDs",
+            "sourceColumn": "EvidenceIDs",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LatestEnglish",
+            "sourceColumn": "LatestEnglish",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MissingData",
+            "sourceColumn": "MissingData",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ScenarioEvidence",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"CandidateKey\", \"Teacher\", \"Comparison\", \"EvidenceIDs\", \"LatestEnglish\", \"MissingData\"}, {",
+                "        {\"DEMO101|PUBLIC-TA\", \"示例教師 A\", \"相較 示例教師 C，總分差 +36.73；差距最大分項為「同課經驗」+14.33。\", \"PUBLIC-O0003、PUBLIC-O0002、PUBLIC-O0001、PUBLIC-O0005、PUBLIC-O0004、PUBLIC-O0010、PUBLIC-O0011、PUBLIC-O0012\", \"1142\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO101|PUBLIC-TC\", \"示例教師 C\", \"相較 示例教師 A，總分差 -36.73；差距最大分項為「同課經驗」-14.33。\", \"PUBLIC-O0010、PUBLIC-O0012、PUBLIC-O0011、PUBLIC-O0001、PUBLIC-O0002、PUBLIC-O0003、PUBLIC-O0004、PUBLIC-O0005\", \"1141\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO101|PUBLIC-TG\", \"示例教師 G\", \"相較 示例教師 A，總分差 -45.74；差距最大分項為「正式 EMI」-26.67。\", \"PUBLIC-O0027、PUBLIC-O0026、PUBLIC-O0001、PUBLIC-O0002、PUBLIC-O0003、PUBLIC-O0004、PUBLIC-O0005\", \"1151\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO101|PUBLIC-TB\", \"示例教師 B\", \"相較 示例教師 A，總分差 -46.34；差距最大分項為「正式 EMI」-26.67。\", \"PUBLIC-O0008、PUBLIC-O0007、PUBLIC-O0006、PUBLIC-O0009、PUBLIC-O0021、PUBLIC-O0001、PUBLIC-O0002、PUBLIC-O0003、PUBLIC-O0004、PUBLIC-O0005\", \"1112\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO201|PUBLIC-TC\", \"示例教師 C\", \"相較 示例教師 D，總分差 +8.59；差距最大分項為「正式 EMI」+13.33。\", \"PUBLIC-O0012、PUBLIC-O0011、PUBLIC-O0010、PUBLIC-O0013、PUBLIC-O0014、PUBLIC-O0015、PUBLIC-O0016、PUBLIC-O0022\", \"1141\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO201|PUBLIC-TD\", \"示例教師 D\", \"相較 示例教師 C，總分差 -8.59；差距最大分項為「正式 EMI」-13.33。\", \"PUBLIC-O0015、PUBLIC-O0014、PUBLIC-O0013、PUBLIC-O0023、PUBLIC-O0016、PUBLIC-O0011、PUBLIC-O0012、PUBLIC-O0010\", \"1151\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO201|PUBLIC-TE\", \"示例教師 E\", \"相較 示例教師 C，總分差 -34.82；差距最大分項為「正式 EMI」-16.66。\", \"PUBLIC-O0017、PUBLIC-O0019、PUBLIC-O0018、PUBLIC-O0011、PUBLIC-O0012、PUBLIC-O0010\", \"1142\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO301|PUBLIC-TE\", \"示例教師 E\", \"相較 示例教師 D，總分差 +31.93；差距最大分項為「同課經驗」+22.83。\", \"PUBLIC-O0019、PUBLIC-O0018、PUBLIC-O0017、PUBLIC-O0013、PUBLIC-O0014、PUBLIC-O0015、PUBLIC-O0016、PUBLIC-O0022\", \"1142\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO301|PUBLIC-TD\", \"示例教師 D\", \"相較 示例教師 E，總分差 -31.93；差距最大分項為「同課經驗」-22.83。\", \"PUBLIC-O0023、PUBLIC-O0016、PUBLIC-O0015、PUBLIC-O0022、PUBLIC-O0014、PUBLIC-O0018、PUBLIC-O0019、PUBLIC-O0017\", \"1151\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO301|PUBLIC-TB\", \"示例教師 B\", \"相較 示例教師 E，總分差 -35.00；差距最大分項為「正式 EMI」-20.00。\", \"PUBLIC-O0021、PUBLIC-O0020、PUBLIC-O0009、PUBLIC-O0008、PUBLIC-O0007、PUBLIC-O0018、PUBLIC-O0019、PUBLIC-O0017\", \"1112\", \"當期資格、排課與教師確認意願仍需人工確認。\"},\n        {\"DEMO401|PUBLIC-TF\", \"示例教師 F\", \"僅一位歷史證據候選，無可比較對象。\", \"PUBLIC-O0025、PUBLIC-O0024\", \"未見紀錄\", \"當期資格、排課與教師確認意願仍需人工確認。\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"CandidateKey\", type text}, {\"Teacher\", type text}, {\"Comparison\", type text}, {\"EvidenceIDs\", type text}, {\"LatestEnglish\", type text}, {\"MissingData\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "TeacherSurvey",
+        "columns": [
+          {
+            "name": "CandidateKey",
+            "sourceColumn": "CandidateKey",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Teacher",
+            "sourceColumn": "Teacher",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AcceptanceText",
+            "sourceColumn": "AcceptanceText",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WillingnessText",
+            "sourceColumn": "WillingnessText",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ConfidenceText",
+            "sourceColumn": "ConfidenceText",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Contact",
+            "sourceColumn": "Contact",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Supports",
+            "sourceColumn": "Supports",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SupportCountText",
+            "sourceColumn": "SupportCountText",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Comment",
+            "sourceColumn": "Comment",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "sourceColumn": "Status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Coverage",
+            "sourceColumn": "Coverage",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ResponseID",
+            "sourceColumn": "ResponseID",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Acceptance",
+            "sourceColumn": "Acceptance",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Willingness",
+            "sourceColumn": "Willingness",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Confidence",
+            "sourceColumn": "Confidence",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SupportCount",
+            "sourceColumn": "SupportCount",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "TeacherSurvey",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"CandidateKey\", \"Teacher\", \"AcceptanceText\", \"WillingnessText\", \"ConfidenceText\", \"Contact\", \"Supports\", \"SupportCountText\", \"Comment\", \"Status\", \"Coverage\", \"ResponseID\", \"Acceptance\", \"Willingness\", \"Confidence\", \"SupportCount\"}, {",
+                "        {\"DEMO101|PUBLIC-TA\", \"示例教師 A\", \"91.67\", \"83.33\", \"66.67\", \"可聯繫\", \"雙語／EMI 助教、教材與語言編修\", \"2\", \"希望有助教協助討論，教材可提供編修支援。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-A\", 91.67, 83.33, 66.67, 2},\n        {\"DEMO101|PUBLIC-TC\", \"示例教師 C\", \"75.00\", \"58.33\", \"83.33\", \"可聯繫\", \"備課時間或授課負荷協調\", \"1\", \"需先協調備課時間，再討論開課。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-C\", 75.0, 58.33, 83.33, 1},\n        {\"DEMO101|PUBLIC-TG\", \"示例教師 G\", \"83.33\", \"未知\", \"66.67\", \"未知／尚未決定\", \"雙語／EMI 助教、備課時間或授課負荷協調\", \"2\", \"若有助教並保留備課時間，可再討論。\", \"部分填答\", \"8/9\", \"FICTIONAL-SURVEY-G\", 83.33, null, 66.67, 2},\n        {\"DEMO101|PUBLIC-TB\", \"示例教師 B\", \"未知\", \"未知\", \"未知\", \"未知／尚未決定\", \"未知\", \"未知\", \"未知／未同意分析\", \"未同意分析\", \"0/9\", \"FICTIONAL-SURVEY-B\", null, null, null, null},\n        {\"DEMO201|PUBLIC-TC\", \"示例教師 C\", \"75.00\", \"58.33\", \"83.33\", \"可聯繫\", \"備課時間或授課負荷協調\", \"1\", \"需先協調備課時間，再討論開課。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-C\", 75.0, 58.33, 83.33, 1},\n        {\"DEMO201|PUBLIC-TD\", \"示例教師 D\", \"66.67\", \"33.33\", \"58.33\", \"不同意聯繫\", \"雙語／EMI 助教、教學培訓與觀課、備課時間或授課負荷協調\", \"3\", \"目前不希望收到授課洽詢，願意先參與培訓。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-D\", 66.67, 33.33, 58.33, 3},\n        {\"DEMO201|PUBLIC-TE\", \"示例教師 E\", \"91.67\", \"91.67\", \"50.00\", \"可聯繫\", \"學生語言與學習支援、教材與語言編修\", \"2\", \"希望教材與學生語言支援能先到位。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-E\", 91.67, 91.67, 50.0, 2},\n        {\"DEMO301|PUBLIC-TE\", \"示例教師 E\", \"91.67\", \"91.67\", \"50.00\", \"可聯繫\", \"學生語言與學習支援、教材與語言編修\", \"2\", \"希望教材與學生語言支援能先到位。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-E\", 91.67, 91.67, 50.0, 2},\n        {\"DEMO301|PUBLIC-TD\", \"示例教師 D\", \"66.67\", \"33.33\", \"58.33\", \"不同意聯繫\", \"雙語／EMI 助教、教學培訓與觀課、備課時間或授課負荷協調\", \"3\", \"目前不希望收到授課洽詢，願意先參與培訓。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-D\", 66.67, 33.33, 58.33, 3},\n        {\"DEMO301|PUBLIC-TB\", \"示例教師 B\", \"未知\", \"未知\", \"未知\", \"未知／尚未決定\", \"未知\", \"未知\", \"未知／未同意分析\", \"未同意分析\", \"0/9\", \"FICTIONAL-SURVEY-B\", null, null, null, null},\n        {\"DEMO401|PUBLIC-TF\", \"示例教師 F\", \"58.33\", \"58.33\", \"83.33\", \"未知／尚未決定\", \"未勾選\", \"0\", \"尚未決定是否接受聯繫。\", \"完整填答\", \"9/9\", \"FICTIONAL-SURVEY-F\", 58.33, 58.33, 83.33, 0}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"CandidateKey\", type text}, {\"Teacher\", type text}, {\"AcceptanceText\", type text}, {\"WillingnessText\", type text}, {\"ConfidenceText\", type text}, {\"Contact\", type text}, {\"Supports\", type text}, {\"SupportCountText\", type text}, {\"Comment\", type text}, {\"Status\", type text}, {\"Coverage\", type text}, {\"ResponseID\", type text}, {\"Acceptance\", type number}, {\"Willingness\", type number}, {\"Confidence\", type number}, {\"SupportCount\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
       }
     ],
     "relationships": [
@@ -519,6 +702,22 @@
         "fromColumn": "CourseCode",
         "toTable": "Courses",
         "toColumn": "CourseCode",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "8ce7979e-eff4-5249-8308-4a011c8698b2",
+        "fromTable": "ScenarioEvidence",
+        "fromColumn": "CandidateKey",
+        "toTable": "Candidates",
+        "toColumn": "CandidateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b7290fcd-5138-53fe-8ea6-30c51de67421",
+        "fromTable": "TeacherSurvey",
+        "fromColumn": "CandidateKey",
+        "toTable": "Candidates",
+        "toColumn": "CandidateKey",
         "crossFilteringBehavior": "oneDirection"
       }
     ]

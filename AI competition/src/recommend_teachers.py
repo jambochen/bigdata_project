@@ -39,7 +39,7 @@ def run_teacher(args):
     return rank_teachers(args, evidence)
 
 
-def rank_teachers(args, evidence, *, include_all=False):
+def rank_teachers(args, evidence, *, include_all=False, term_horizon=None):
     for col in ["course_code", "course_name", "department_name", "teaching_language_raw", "instructor_name"]:
         evidence[col] = evidence[col].fillna("").str.strip()
     evidence = evidence.loc[evidence.instructor_name.ne("")].copy()
@@ -129,7 +129,7 @@ def rank_teachers(args, evidence, *, include_all=False):
             latest_same = same.sort_values("term_order").iloc[-1].term_code if same_n else ""
             related_n = len(related)
             max_sim = float(related.similarity.max()) if related_n else 0.0
-            max_term_order = max(1, len(TERMS) - 1)
+            max_term_order = max(1, TERM_ORDER[term_horizon]) if term_horizon is not None else max(1, len(TERMS) - 1)
             same_recency = (max(0, int(same.term_order.max())) / max_term_order
                             if same_n else 0.0)
             overall_recency = max(0, int(all_history.term_order.max())) / max_term_order

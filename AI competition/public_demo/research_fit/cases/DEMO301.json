@@ -1,7 +1,7 @@
 {
   "course_code": "DEMO301",
-  "version": "synthetic-public-v1",
-  "candidate_fingerprint": "fb8c7da23d1114e7648d31345b166a7a4a13f589bbd52495175e93bee170eec8",
+  "version": "synthetic-shared-v2",
+  "candidate_fingerprint": "4f1940a67904230222d5fb7fe4f0b465ff8f615211d01af7546281fa8f69b305",
   "method_version": "research-lexical-v1",
   "method": "char TF-IDF (2–4 grams), versioned bilingual topic expansion, cosine",
   "course_content": {

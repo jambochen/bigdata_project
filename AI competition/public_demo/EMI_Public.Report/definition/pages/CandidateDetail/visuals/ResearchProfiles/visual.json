@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "ResearchProfiles",
   "position": {
-    "x": 308,
-    "y": 344,
-    "width": 948,
-    "height": 150,
+    "x": 350,
+    "y": 875,
+    "width": 880,
+    "height": 165,
     "z": 2,
     "tabOrder": 10
   },

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "ResearchTrialStatus",
   "position": {
-    "x": 308,
-    "y": 294,
-    "width": 948,
-    "height": 42,
+    "x": 350,
+    "y": 840,
+    "width": 880,
+    "height": 32,
     "z": 5,
     "tabOrder": 0
   },

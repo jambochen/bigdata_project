@@ -1,0 +1,317 @@
+[
+  {
+    "teacher_id": "PUBLIC-TA",
+    "response_id": "FICTIONAL-SURVEY-A",
+    "synthetic": true,
+    "consent": true,
+    "contact_permission": true,
+    "dimensions": {
+      "acceptance": {
+        "label": "EMI 接受程度",
+        "answered": 3,
+        "required": 3,
+        "score": 91.67
+      },
+      "willingness": {
+        "label": "承接意願",
+        "answered": 3,
+        "required": 3,
+        "score": 83.33
+      },
+      "confidence": {
+        "label": "自評準備程度",
+        "answered": 3,
+        "required": 3,
+        "score": 66.67
+      }
+    },
+    "answered": 9,
+    "total_items": 9,
+    "supports": [
+      "雙語／EMI 助教",
+      "教材與語言編修"
+    ],
+    "support_count": 2,
+    "comment": "希望有助教協助討論，教材可提供編修支援。",
+    "mentioned_topics": [
+      "雙語／EMI 助教",
+      "教材與語言編修"
+    ],
+    "comment_review_required": true,
+    "status": "完整填答",
+    "limitations": [
+      "自編展示問卷，尚未驗證信效度。",
+      "分數是自陳量尺，非英語能力或教學成效。",
+      "勾選支援需求不扣分；文字提及不等於正負面態度。",
+      "不與授課證據分數相加。"
+    ]
+  },
+  {
+    "teacher_id": "PUBLIC-TB",
+    "response_id": "FICTIONAL-SURVEY-B",
+    "synthetic": true,
+    "consent": false,
+    "contact_permission": null,
+    "dimensions": {
+      "acceptance": {
+        "label": "EMI 接受程度",
+        "answered": 0,
+        "required": 3,
+        "score": null
+      },
+      "willingness": {
+        "label": "承接意願",
+        "answered": 0,
+        "required": 3,
+        "score": null
+      },
+      "confidence": {
+        "label": "自評準備程度",
+        "answered": 0,
+        "required": 3,
+        "score": null
+      }
+    },
+    "answered": 0,
+    "total_items": 9,
+    "supports": [],
+    "support_count": null,
+    "comment": "",
+    "mentioned_topics": [],
+    "comment_review_required": false,
+    "status": "未同意分析",
+    "limitations": [
+      "自編展示問卷，尚未驗證信效度。",
+      "分數是自陳量尺，非英語能力或教學成效。",
+      "勾選支援需求不扣分；文字提及不等於正負面態度。",
+      "不與授課證據分數相加。"
+    ]
+  },
+  {
+    "teacher_id": "PUBLIC-TC",
+    "response_id": "FICTIONAL-SURVEY-C",
+    "synthetic": true,
+    "consent": true,
+    "contact_permission": true,
+    "dimensions": {
+      "acceptance": {
+        "label": "EMI 接受程度",
+        "answered": 3,
+        "required": 3,
+        "score": 75.0
+      },
+      "willingness": {
+        "label": "承接意願",
+        "answered": 3,
+        "required": 3,
+        "score": 58.33
+      },
+      "confidence": {
+        "label": "自評準備程度",
+        "answered": 3,
+        "required": 3,
+        "score": 83.33
+      }
+    },
+    "answered": 9,
+    "total_items": 9,
+    "supports": [
+      "備課時間或授課負荷協調"
+    ],
+    "support_count": 1,
+    "comment": "需先協調備課時間，再討論開課。",
+    "mentioned_topics": [
+      "備課時間或授課負荷協調"
+    ],
+    "comment_review_required": true,
+    "status": "完整填答",
+    "limitations": [
+      "自編展示問卷，尚未驗證信效度。",
+      "分數是自陳量尺，非英語能力或教學成效。",
+      "勾選支援需求不扣分；文字提及不等於正負面態度。",
+      "不與授課證據分數相加。"
+    ]
+  },
+  {
+    "teacher_id": "PUBLIC-TD",
+    "response_id": "FICTIONAL-SURVEY-D",
+    "synthetic": true,
+    "consent": true,
+    "contact_permission": false,
+    "dimensions": {
+      "acceptance": {
+        "label": "EMI 接受程度",
+        "answered": 3,
+        "required": 3,
+        "score": 66.67
+      },
+      "willingness": {
+        "label": "承接意願",
+        "answered": 3,
+        "required": 3,
+        "score": 33.33
+      },
+      "confidence": {
+        "label": "自評準備程度",
+        "answered": 3,
+        "required": 3,
+        "score": 58.33
+      }
+    },
+    "answered": 9,
+    "total_items": 9,
+    "supports": [
+      "雙語／EMI 助教",
+      "教學培訓與觀課",
+      "備課時間或授課負荷協調"
+    ],
+    "support_count": 3,
+    "comment": "目前不希望收到授課洽詢，願意先參與培訓。",
+    "mentioned_topics": [
+      "教學培訓與觀課"
+    ],
+    "comment_review_required": true,
+    "status": "完整填答",
+    "limitations": [
+      "自編展示問卷，尚未驗證信效度。",
+      "分數是自陳量尺，非英語能力或教學成效。",
+      "勾選支援需求不扣分；文字提及不等於正負面態度。",
+      "不與授課證據分數相加。"
+    ]
+  },
+  {
+    "teacher_id": "PUBLIC-TE",
+    "response_id": "FICTIONAL-SURVEY-E",
+    "synthetic": true,
+    "consent": true,
+    "contact_permission": true,
+    "dimensions": {
+      "acceptance": {
+        "label": "EMI 接受程度",
+        "answered": 3,
+        "required": 3,
+        "score": 91.67
+      },
+      "willingness": {
+        "label": "承接意願",
+        "answered": 3,
+        "required": 3,
+        "score": 91.67
+      },
+      "confidence": {
+        "label": "自評準備程度",
+        "answered": 3,
+        "required": 3,
+        "score": 50.0
+      }
+    },
+    "answered": 9,
+    "total_items": 9,
+    "supports": [
+      "學生語言與學習支援",
+      "教材與語言編修"
+    ],
+    "support_count": 2,
+    "comment": "希望教材與學生語言支援能先到位。",
+    "mentioned_topics": [
+      "教材與語言編修",
+      "學生語言與學習支援"
+    ],
+    "comment_review_required": true,
+    "status": "完整填答",
+    "limitations": [
+      "自編展示問卷，尚未驗證信效度。",
+      "分數是自陳量尺，非英語能力或教學成效。",
+      "勾選支援需求不扣分；文字提及不等於正負面態度。",
+      "不與授課證據分數相加。"
+    ]
+  },
+  {
+    "teacher_id": "PUBLIC-TF",
+    "response_id": "FICTIONAL-SURVEY-F",
+    "synthetic": true,
+    "consent": true,
+    "contact_permission": null,
+    "dimensions": {
+      "acceptance": {
+        "label": "EMI 接受程度",
+        "answered": 3,
+        "required": 3,
+        "score": 58.33
+      },
+      "willingness": {
+        "label": "承接意願",
+        "answered": 3,
+        "required": 3,
+        "score": 58.33
+      },
+      "confidence": {
+        "label": "自評準備程度",
+        "answered": 3,
+        "required": 3,
+        "score": 83.33
+      }
+    },
+    "answered": 9,
+    "total_items": 9,
+    "supports": [],
+    "support_count": 0,
+    "comment": "尚未決定是否接受聯繫。",
+    "mentioned_topics": [],
+    "comment_review_required": true,
+    "status": "完整填答",
+    "limitations": [
+      "自編展示問卷，尚未驗證信效度。",
+      "分數是自陳量尺，非英語能力或教學成效。",
+      "勾選支援需求不扣分；文字提及不等於正負面態度。",
+      "不與授課證據分數相加。"
+    ]
+  },
+  {
+    "teacher_id": "PUBLIC-TG",
+    "response_id": "FICTIONAL-SURVEY-G",
+    "synthetic": true,
+    "consent": true,
+    "contact_permission": null,
+    "dimensions": {
+      "acceptance": {
+        "label": "EMI 接受程度",
+        "answered": 3,
+        "required": 3,
+        "score": 83.33
+      },
+      "willingness": {
+        "label": "承接意願",
+        "answered": 2,
+        "required": 3,
+        "score": null
+      },
+      "confidence": {
+        "label": "自評準備程度",
+        "answered": 3,
+        "required": 3,
+        "score": 66.67
+      }
+    },
+    "answered": 8,
+    "total_items": 9,
+    "supports": [
+      "雙語／EMI 助教",
+      "備課時間或授課負荷協調"
+    ],
+    "support_count": 2,
+    "comment": "若有助教並保留備課時間，可再討論。",
+    "mentioned_topics": [
+      "雙語／EMI 助教",
+      "備課時間或授課負荷協調"
+    ],
+    "comment_review_required": true,
+    "status": "部分填答",
+    "limitations": [
+      "自編展示問卷，尚未驗證信效度。",
+      "分數是自陳量尺，非英語能力或教學成效。",
+      "勾選支援需求不扣分；文字提及不等於正負面態度。",
+      "不與授課證據分數相加。"
+    ]
+  }
+]

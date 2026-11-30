@@ -22,7 +22,7 @@ class PublicDemoTests(unittest.TestCase):
         for case in self.cases:
             self.assertTrue(case["course_code"].startswith("DEMO"))
             for candidate in case["candidates"]:
-                self.assertRegex(candidate["name"], r"^示例教師 [A-F]$")
+                self.assertRegex(candidate["name"], r"^示例教師 [A-G]$")
                 seen = set()
                 for evidence in candidate["evidence"]:
                     self.assertNotIn(evidence["id"], seen)

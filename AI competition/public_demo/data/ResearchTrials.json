@@ -6,7 +6,7 @@
     "CourseCode": "DEMO101",
     "Teacher": "示例教師 A",
     "ARank": 1,
-    "BScore": 81.75,
+    "BScore": 81.61,
     "BRank": 1,
     "BTop3": 1.0
   },
@@ -17,7 +17,7 @@
     "CourseCode": "DEMO101",
     "Teacher": "示例教師 A",
     "ARank": 1,
-    "BScore": 79.29,
+    "BScore": 79.15,
     "BRank": 1,
     "BTop3": 1.0
   },
@@ -28,7 +28,7 @@
     "CourseCode": "DEMO101",
     "Teacher": "示例教師 A",
     "ARank": 1,
-    "BScore": 76.82,
+    "BScore": 76.7,
     "BRank": 1,
     "BTop3": 1.0
   },
@@ -41,7 +41,7 @@
     "ARank": 2,
     "BScore": 45.3,
     "BRank": 2,
-    "BTop3": 1.0
+    "BTop3": 0.9698
   },
   {
     "TrialKey": "DEMO101|PUBLIC-TC|10",
@@ -52,7 +52,7 @@
     "ARank": 2,
     "BScore": 43.26,
     "BRank": 2,
-    "BTop3": 1.0
+    "BTop3": 0.96
   },
   {
     "TrialKey": "DEMO101|PUBLIC-TC|15",
@@ -63,7 +63,40 @@
     "ARank": 2,
     "BScore": 41.22,
     "BRank": 2,
-    "BTop3": 1.0
+    "BTop3": 0.9568
+  },
+  {
+    "TrialKey": "DEMO101|PUBLIC-TG|5",
+    "CandidateKey": "DEMO101|PUBLIC-TG",
+    "WeightLabel": "5%",
+    "CourseCode": "DEMO101",
+    "Teacher": "示例教師 G",
+    "ARank": 3,
+    "BScore": 38.8,
+    "BRank": 3,
+    "BTop3": 0.856
+  },
+  {
+    "TrialKey": "DEMO101|PUBLIC-TG|10",
+    "CandidateKey": "DEMO101|PUBLIC-TG",
+    "WeightLabel": "10%",
+    "CourseCode": "DEMO101",
+    "Teacher": "示例教師 G",
+    "ARank": 3,
+    "BScore": 39.27,
+    "BRank": 3,
+    "BTop3": 0.9768
+  },
+  {
+    "TrialKey": "DEMO101|PUBLIC-TG|15",
+    "CandidateKey": "DEMO101|PUBLIC-TG",
+    "WeightLabel": "15%",
+    "CourseCode": "DEMO101",
+    "Teacher": "示例教師 G",
+    "ARank": 3,
+    "BScore": 39.74,
+    "BRank": 3,
+    "BTop3": 0.999
   },
   {
     "TrialKey": "DEMO101|PUBLIC-TB|5",
@@ -71,10 +104,10 @@
     "WeightLabel": "5%",
     "CourseCode": "DEMO101",
     "Teacher": "示例教師 B",
-    "ARank": 3,
-    "BScore": 36.3,
-    "BRank": 3,
-    "BTop3": 1.0
+    "ARank": 4,
+    "BScore": 36.15,
+    "BRank": 4,
+    "BTop3": 0.1742
   },
   {
     "TrialKey": "DEMO101|PUBLIC-TB|10",
@@ -82,10 +115,10 @@
     "WeightLabel": "10%",
     "CourseCode": "DEMO101",
     "Teacher": "示例教師 B",
-    "ARank": 3,
-    "BScore": 34.71,
-    "BRank": 3,
-    "BTop3": 1.0
+    "ARank": 4,
+    "BScore": 34.56,
+    "BRank": 4,
+    "BTop3": 0.0632
   },
   {
     "TrialKey": "DEMO101|PUBLIC-TB|15",
@@ -93,10 +126,10 @@
     "WeightLabel": "15%",
     "CourseCode": "DEMO101",
     "Teacher": "示例教師 B",
-    "ARank": 3,
-    "BScore": 33.11,
-    "BRank": 3,
-    "BTop3": 1.0
+    "ARank": 4,
+    "BScore": 32.98,
+    "BRank": 4,
+    "BTop3": 0.0442
   },
   {
     "TrialKey": "DEMO201|PUBLIC-TC|5",
@@ -138,7 +171,7 @@
     "CourseCode": "DEMO201",
     "Teacher": "示例教師 D",
     "ARank": 2,
-    "BScore": 54.57,
+    "BScore": 54.59,
     "BRank": 2,
     "BTop3": 1.0
   },
@@ -149,7 +182,7 @@
     "CourseCode": "DEMO201",
     "Teacher": "示例教師 D",
     "ARank": 2,
-    "BScore": 52.09,
+    "BScore": 52.12,
     "BRank": 2,
     "BTop3": 1.0
   },
@@ -160,7 +193,7 @@
     "CourseCode": "DEMO201",
     "Teacher": "示例教師 D",
     "ARank": 2,
-    "BScore": 49.62,
+    "BScore": 49.64,
     "BRank": 2,
     "BTop3": 1.0
   },
@@ -237,7 +270,7 @@
     "CourseCode": "DEMO301",
     "Teacher": "示例教師 D",
     "ARank": 2,
-    "BScore": 31.52,
+    "BScore": 31.56,
     "BRank": 2,
     "BTop3": 1.0
   },
@@ -248,7 +281,7 @@
     "CourseCode": "DEMO301",
     "Teacher": "示例教師 D",
     "ARank": 2,
-    "BScore": 32.68,
+    "BScore": 32.72,
     "BRank": 2,
     "BTop3": 1.0
   },
@@ -259,7 +292,7 @@
     "CourseCode": "DEMO301",
     "Teacher": "示例教師 D",
     "ARank": 2,
-    "BScore": 33.84,
+    "BScore": 33.88,
     "BRank": 2,
     "BTop3": 1.0
   },

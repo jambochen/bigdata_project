@@ -7,7 +7,7 @@ import json
 import httpx
 
 from backend.app import Draft, Evidence, ExplanationInput, JsonCourseRepository, LocalProvider, create_app, explain_facts
-from backend.app import AzureProvider, DemoRepository, Explanation, Reason
+from backend.app import DemoRepository, Explanation, Reason
 
 
 class EvidenceContractTests(IsolatedAsyncioTestCase):
@@ -42,32 +42,7 @@ class EvidenceContractTests(IsolatedAsyncioTestCase):
             self.assertEqual(response.status_code, 200)
             self.assertTrue(all(r['evidence_ids']==['LOW-E1'] for r in response.json()['reasons']))
 
-    async def test_azure_missing_settings_keeps_candidates_available(self):
-        with patch.dict(os.environ, {'AZURE_OPENAI_ENDPOINT':'','AZURE_OPENAI_DEPLOYMENT':'','AZURE_OPENAI_API_KEY':''}):
-            app = create_app(DemoRepository(), AzureProvider())
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
-            self.assertEqual((await client.get('/api/courses/CE2005/candidates?synthetic=true')).status_code,200)
-            response=await client.post('/api/courses/CE2005/explanation?synthetic=true',json={'candidate_ids':['A']})
-            self.assertEqual(response.status_code,503)
-            self.assertIn('AZURE_OPENAI_DEPLOYMENT',response.json()['detail'])
 
-    async def test_azure_request_and_references_with_mock_transport(self):
-        def handle(request):
-            self.assertEqual(str(request.url),'https://example.openai.azure.com/openai/v1/chat/completions')
-            body=json.loads(request.content)
-            self.assertEqual(body['model'],'test-deployment')
-            self.assertTrue(body['response_format']['json_schema']['strict'])
-            self.assertNotIn('實際教師',request.content.decode())
-            return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps({'reasons':[{'candidate_id':'A','fact':'same_course'}]})}}]})
-        original=httpx.AsyncClient
-        with patch.dict(os.environ,{'AZURE_OPENAI_ENDPOINT':'https://example.openai.azure.com','AZURE_OPENAI_DEPLOYMENT':'test-deployment','AZURE_OPENAI_API_KEY':'test-only'}):
-            provider=AzureProvider()
-        with patch('backend.app.httpx.AsyncClient',side_effect=lambda **kw: original(transport=httpx.MockTransport(handle),**kw)):
-            case=DemoRepository().get_case('CE2005')
-            case.candidates=[c for c in case.candidates if c.id=='A']
-            result=await provider.explain(ExplanationInput(**case.model_dump(),comparison=None))
-        self.assertEqual(result.source,'azure')
-        self.assertEqual(result.reasons[0].evidence_ids,['E1'])
 
     async def test_foreign_citations_rejected(self):
         class InvalidProvider:

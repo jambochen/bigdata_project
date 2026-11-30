@@ -1,0 +1,869 @@
+[
+  {
+    "test_term": "1071",
+    "train_end": "1062",
+    "training_semesters": 4,
+    "train_rows": 8022,
+    "training_candidate_pairs": 32,
+    "test_course_terms": 8,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 8,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 8,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 8,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 8,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 8,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  {
+    "test_term": "1072",
+    "train_end": "1071",
+    "training_semesters": 5,
+    "train_rows": 10088,
+    "training_candidate_pairs": 45,
+    "test_course_terms": 10,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 10,
+        "hit1": 0.8,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 10,
+        "hit1": 0.8,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 10,
+        "hit1": 0.8,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 10,
+        "hit1": 0.8,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 10,
+        "hit1": 0.8,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9
+      }
+    }
+  },
+  {
+    "test_term": "1081",
+    "train_end": "1072",
+    "training_semesters": 6,
+    "train_rows": 12050,
+    "training_candidate_pairs": 64,
+    "test_course_terms": 7,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  {
+    "test_term": "1082",
+    "train_end": "1081",
+    "training_semesters": 7,
+    "train_rows": 14092,
+    "training_candidate_pairs": 76,
+    "test_course_terms": 10,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 10,
+        "hit1": 0.9,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.9
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 10,
+        "hit1": 0.9,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.9
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 10,
+        "hit1": 0.9,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.9
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 10,
+        "hit1": 0.9,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.9
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 10,
+        "hit1": 0.9,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.9
+      }
+    }
+  },
+  {
+    "test_term": "1091",
+    "train_end": "1082",
+    "training_semesters": 8,
+    "train_rows": 16052,
+    "training_candidate_pairs": 95,
+    "test_course_terms": 7,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  {
+    "test_term": "1092",
+    "train_end": "1091",
+    "training_semesters": 9,
+    "train_rows": 18096,
+    "training_candidate_pairs": 107,
+    "test_course_terms": 9,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      }
+    }
+  },
+  {
+    "test_term": "1101",
+    "train_end": "1092",
+    "training_semesters": 10,
+    "train_rows": 20015,
+    "training_candidate_pairs": 127,
+    "test_course_terms": 7,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 0.9285714285714286,
+        "mrr": 0.9285714285714286
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 0.9285714285714286,
+        "mrr": 0.9285714285714286
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 0.9285714285714286,
+        "mrr": 1.0
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 0.9285714285714286,
+        "mrr": 1.0
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 0.9285714285714286,
+        "mrr": 0.9285714285714286
+      }
+    }
+  },
+  {
+    "test_term": "1102",
+    "train_end": "1101",
+    "training_semesters": 11,
+    "train_rows": 21974,
+    "training_candidate_pairs": 139,
+    "test_course_terms": 10,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 10,
+        "hit1": 0.7,
+        "hit3": 0.8,
+        "recall3": 0.8,
+        "mrr": 0.75
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 10,
+        "hit1": 0.8,
+        "hit3": 0.8,
+        "recall3": 0.8,
+        "mrr": 0.8
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 10,
+        "hit1": 0.7,
+        "hit3": 0.8,
+        "recall3": 0.8,
+        "mrr": 0.75
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 10,
+        "hit1": 0.7,
+        "hit3": 0.8,
+        "recall3": 0.8,
+        "mrr": 0.75
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 10,
+        "hit1": 0.7,
+        "hit3": 0.8,
+        "recall3": 0.8,
+        "mrr": 0.75
+      }
+    }
+  },
+  {
+    "test_term": "1111",
+    "train_end": "1102",
+    "training_semesters": 12,
+    "train_rows": 23874,
+    "training_candidate_pairs": 168,
+    "test_course_terms": 7,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.8333333333333334
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9047619047619048
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.8571428571428571
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.8333333333333334
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.8333333333333334
+      }
+    }
+  },
+  {
+    "test_term": "1112",
+    "train_end": "1111",
+    "training_semesters": 13,
+    "train_rows": 25860,
+    "training_candidate_pairs": 181,
+    "test_course_terms": 9,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 9,
+        "hit1": 0.7777777777777778,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8333333333333334
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 9,
+        "hit1": 0.7777777777777778,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8333333333333334
+      }
+    }
+  },
+  {
+    "test_term": "1121",
+    "train_end": "1112",
+    "training_semesters": 14,
+    "train_rows": 27705,
+    "training_candidate_pairs": 206,
+    "test_course_terms": 6,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 6,
+        "hit1": 0.6666666666666666,
+        "hit3": 0.8333333333333334,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.75
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 6,
+        "hit1": 0.8333333333333334,
+        "hit3": 0.8333333333333334,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8333333333333334
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 6,
+        "hit1": 0.8333333333333334,
+        "hit3": 0.8333333333333334,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8333333333333334
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 6,
+        "hit1": 0.8333333333333334,
+        "hit3": 0.8333333333333334,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8333333333333334
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 6,
+        "hit1": 0.6666666666666666,
+        "hit3": 0.8333333333333334,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.75
+      }
+    }
+  },
+  {
+    "test_term": "1122",
+    "train_end": "1121",
+    "training_semesters": 15,
+    "train_rows": 29590,
+    "training_candidate_pairs": 217,
+    "test_course_terms": 9,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8888888888888888
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 9,
+        "hit1": 0.7777777777777778,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8333333333333334
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8888888888888888
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8888888888888888
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8888888888888888
+      }
+    }
+  },
+  {
+    "test_term": "1131",
+    "train_end": "1122",
+    "training_semesters": 16,
+    "train_rows": 31465,
+    "training_candidate_pairs": 243,
+    "test_course_terms": 7,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 7,
+        "hit1": 0.42857142857142855,
+        "hit3": 0.7142857142857143,
+        "recall3": 0.5714285714285714,
+        "mrr": 0.5714285714285714
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 7,
+        "hit1": 0.5714285714285714,
+        "hit3": 0.7142857142857143,
+        "recall3": 0.5714285714285714,
+        "mrr": 0.6428571428571429
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 0.7142857142857143,
+        "recall3": 0.6428571428571429,
+        "mrr": 0.7142857142857143
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 7,
+        "hit1": 0.5714285714285714,
+        "hit3": 0.7142857142857143,
+        "recall3": 0.5714285714285714,
+        "mrr": 0.6190476190476192
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 7,
+        "hit1": 0.42857142857142855,
+        "hit3": 0.7142857142857143,
+        "recall3": 0.5714285714285714,
+        "mrr": 0.5714285714285714
+      }
+    }
+  },
+  {
+    "test_term": "1132",
+    "train_end": "1131",
+    "training_semesters": 17,
+    "train_rows": 33468,
+    "training_candidate_pairs": 257,
+    "test_course_terms": 10,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 10,
+        "hit1": 0.6,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.775
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 10,
+        "hit1": 0.7,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.8142857142857143
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 10,
+        "hit1": 0.5,
+        "hit3": 0.6,
+        "recall3": 0.6,
+        "mrr": 0.5700000000000001
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 10,
+        "hit1": 0.6,
+        "hit3": 0.7,
+        "recall3": 0.7,
+        "mrr": 0.65
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 10,
+        "hit1": 0.6,
+        "hit3": 0.9,
+        "recall3": 0.9,
+        "mrr": 0.775
+      }
+    }
+  },
+  {
+    "test_term": "1141",
+    "train_end": "1132",
+    "training_semesters": 18,
+    "train_rows": 35372,
+    "training_candidate_pairs": 297,
+    "test_course_terms": 7,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9285714285714286
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.8571428571428571
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.8571428571428571
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 0.9285714285714286,
+        "mrr": 0.9047619047619048
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 1.0,
+        "mrr": 0.9285714285714286
+      }
+    }
+  },
+  {
+    "test_term": "1142",
+    "train_end": "1141",
+    "training_semesters": 19,
+    "train_rows": 37287,
+    "training_candidate_pairs": 314,
+    "test_course_terms": 9,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.7777777777777778,
+        "mrr": 0.8888888888888888
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 9,
+        "hit1": 0.7777777777777778,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8333333333333334
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8333333333333334,
+        "mrr": 0.8888888888888888
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 9,
+        "hit1": 0.8888888888888888,
+        "hit3": 0.8888888888888888,
+        "recall3": 0.8888888888888888,
+        "mrr": 0.8888888888888888
+      }
+    }
+  },
+  {
+    "test_term": "1151",
+    "train_end": "1142",
+    "training_semesters": 20,
+    "train_rows": 39164,
+    "training_candidate_pairs": 345,
+    "test_course_terms": 7,
+    "learned_model_available": true,
+    "metrics": {
+      "five_component": {
+        "label": "五構面固定規則",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 0.8571428571428571,
+        "mrr": 0.8333333333333334
+      },
+      "logistic": {
+        "label": "歷史標記邏輯迴歸",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 0.8571428571428571,
+        "mrr": 1.0
+      },
+      "most_recent_same": {
+        "label": "最近同課教師",
+        "n": 7,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "recall3": 0.8571428571428571,
+        "mrr": 1.0
+      },
+      "most_frequent_same": {
+        "label": "最常同課教師",
+        "n": 7,
+        "hit1": 0.8571428571428571,
+        "hit3": 1.0,
+        "recall3": 0.8571428571428571,
+        "mrr": 0.9047619047619048
+      },
+      "without_formal_emi": {
+        "label": "五構面扣除正式 EMI 分項",
+        "n": 7,
+        "hit1": 0.7142857142857143,
+        "hit3": 1.0,
+        "recall3": 0.8571428571428571,
+        "mrr": 0.8571428571428571
+      }
+    }
+  }
+]

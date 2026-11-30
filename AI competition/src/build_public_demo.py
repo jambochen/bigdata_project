@@ -21,7 +21,7 @@ from powerbi_course_display import add_course_measure, set_read_only_course
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public_demo"
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/"
-VERSION = "synthetic-public-v1"
+VERSION = "synthetic-shared-v2"
 SCORE_COLUMNS = {
     "同課經驗": "same_course_points", "正式 EMI": "formal_emi_points",
     "英語授課": "english_teaching_points", "相關課程": "related_course_points",
@@ -51,6 +51,8 @@ def fictional_offerings() -> list[dict]:
         ("B", "DEMO301", ["1092", "1112"], "國語", "no"),
         ("D", "DEMO311", ["1131", "1151"], "英語", "yes"),
         ("F", "DEMO401", ["1132", "1151"], "國語", "unknown"),
+        ("G", "DEMO101", ["1131"], "國語", "unknown"),
+        ("G", "DEMO101", ["1151"], "英語", "unknown"),
     ]
     rows = []
     for teacher, code, terms, language, emi in plans:
@@ -274,7 +276,7 @@ def build_report(destination: Path):
 
 def build(destination: Path = PUBLIC):
     rows = fictional_offerings()
-    cases = build_cases(rows)
+    cases = build_cases(rows, include_all=True)
     tables = powerbi_tables(cases)
     save(destination / "fictional_offerings.json", rows)
     for case in cases:
@@ -286,12 +288,15 @@ def build(destination: Path = PUBLIC):
     set_read_only_course(destination / "EMI_Public.Report", "Selector")
     from powerbi_research import install_public
     research = install_public(destination, build_cases(rows, include_all=True))
+    from powerbi_scenarios import install
+    install(destination, public=True)
     audit = {"data_source": VERSION, "source": "hand-authored fictional scenarios; no real data read",
         "scoring": "src/recommend_teachers.py::rank_teachers (same five-component rules)",
         "term_order": TERMS, "source_offerings": len(rows), "courses": len(cases),
         "candidate_course_rows": len(tables["Candidates"]), "evidence_links": len(tables["Evidence"]),
         "not_real_results": True, "external_connections": 0,
-        "research_fit_rows": len(research["ResearchFit"]), "research_trial_rows": len(research["ResearchTrials"])}
+        "research_fit_rows": len(research["ResearchFit"]), "research_trial_rows": len(research["ResearchTrials"]),
+        "teachers": len({r["instructor_name"] for r in rows}), "agent_shared_case_version": VERSION}
     save(destination / "manifest.json", audit)
     return audit
 

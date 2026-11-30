@@ -3,8 +3,8 @@
   "name": "CandidateDetail",
   "displayName": "02 教師得分與授課證據",
   "width": 1280,
-  "height": 720,
-  "displayOption": "FitToPage",
+  "height": 1080,
+  "displayOption": "FitToWidth",
   "objects": {
     "background": [
       {
@@ -33,108 +33,123 @@
   },
   "visualInteractions": [
     {
-      "source": "TeacherScores",
-      "target": "Reasons",
-      "type": "DataFilter"
-    },
-    {
-      "source": "TeacherScores",
-      "target": "Evidence",
-      "type": "DataFilter"
-    },
-    {
-      "source": "TeacherScores",
-      "target": "Selector",
-      "type": "NoFilter"
-    },
-    {
-      "source": "TeacherScores",
-      "target": "SelectedCourseCard",
-      "type": "NoFilter"
-    },
-    {
-      "source": "SelectedCourseCard",
+      "source": "ResearchProfiles",
       "target": "Evidence",
       "type": "NoFilter"
     },
     {
-      "source": "SelectedCourseCard",
+      "source": "ResearchProfiles",
       "target": "Heading",
       "type": "NoFilter"
     },
     {
-      "source": "SelectedCourseCard",
+      "source": "ResearchProfiles",
       "target": "Navigation",
       "type": "NoFilter"
     },
     {
-      "source": "SelectedCourseCard",
+      "source": "ResearchProfiles",
       "target": "Reasons",
       "type": "NoFilter"
     },
     {
-      "source": "SelectedCourseCard",
-      "target": "Selector",
-      "type": "NoFilter"
-    },
-    {
-      "source": "SelectedCourseCard",
-      "target": "TeacherScores",
-      "type": "NoFilter"
-    },
-    {
-      "source": "TeacherScores",
-      "target": "ResearchProfiles",
-      "type": "DataFilter"
-    },
-    {
-      "source": "TeacherScores",
+      "source": "ResearchProfiles",
       "target": "ResearchTrialRanks",
-      "type": "DataFilter"
+      "type": "NoFilter"
     },
     {
-      "source": "TeacherScores",
+      "source": "ResearchProfiles",
       "target": "ResearchTrialStatus",
       "type": "NoFilter"
     },
     {
-      "source": "TeacherScores",
+      "source": "ResearchProfiles",
+      "target": "ResearchWeightSelector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "ScenarioEvidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "ScenarioNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "SelectedCourseCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "Selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "SurveyComments",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "SurveyNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "SurveyScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchProfiles",
+      "target": "TeacherScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialRanks",
+      "target": "Evidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialRanks",
+      "target": "Heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialRanks",
+      "target": "Navigation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialRanks",
+      "target": "Reasons",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialRanks",
+      "target": "ResearchProfiles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialRanks",
+      "target": "ResearchTrialStatus",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialRanks",
       "target": "ResearchWeightSelector",
       "type": "NoFilter"
     },
     {
       "source": "ResearchTrialRanks",
-      "target": "Evidence",
+      "target": "ScenarioEvidence",
       "type": "NoFilter"
     },
     {
       "source": "ResearchTrialRanks",
-      "target": "Heading",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchTrialRanks",
-      "target": "Navigation",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchTrialRanks",
-      "target": "Reasons",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchTrialRanks",
-      "target": "ResearchProfiles",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchTrialRanks",
-      "target": "ResearchTrialStatus",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchTrialRanks",
-      "target": "ResearchWeightSelector",
+      "target": "ScenarioNote",
       "type": "NoFilter"
     },
     {
@@ -149,56 +164,21 @@
     },
     {
       "source": "ResearchTrialRanks",
-      "target": "TeacherScores",
+      "target": "SurveyComments",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchWeightSelector",
-      "target": "Evidence",
+      "source": "ResearchTrialRanks",
+      "target": "SurveyNote",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchWeightSelector",
-      "target": "Heading",
+      "source": "ResearchTrialRanks",
+      "target": "SurveyScores",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchWeightSelector",
-      "target": "Navigation",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchWeightSelector",
-      "target": "Reasons",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchWeightSelector",
-      "target": "ResearchProfiles",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchWeightSelector",
-      "target": "ResearchTrialRanks",
-      "type": "DataFilter"
-    },
-    {
-      "source": "ResearchWeightSelector",
-      "target": "ResearchTrialStatus",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchWeightSelector",
-      "target": "SelectedCourseCard",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchWeightSelector",
-      "target": "Selector",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ResearchWeightSelector",
+      "source": "ResearchTrialRanks",
       "target": "TeacherScores",
       "type": "NoFilter"
     },
@@ -239,6 +219,16 @@
     },
     {
       "source": "ResearchTrialStatus",
+      "target": "ScenarioEvidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialStatus",
+      "target": "ScenarioNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialStatus",
       "target": "SelectedCourseCard",
       "type": "NoFilter"
     },
@@ -249,58 +239,418 @@
     },
     {
       "source": "ResearchTrialStatus",
+      "target": "SurveyComments",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialStatus",
+      "target": "SurveyNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialStatus",
+      "target": "SurveyScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchTrialStatus",
       "target": "TeacherScores",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
       "target": "Evidence",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
       "target": "Heading",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
       "target": "Navigation",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
       "target": "Reasons",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
-      "target": "ResearchTrialRanks",
+      "source": "ResearchWeightSelector",
+      "target": "ResearchProfiles",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
+      "target": "ResearchTrialRanks",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ResearchWeightSelector",
       "target": "ResearchTrialStatus",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
-      "target": "ResearchWeightSelector",
+      "source": "ResearchWeightSelector",
+      "target": "ScenarioEvidence",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
+      "target": "ScenarioNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchWeightSelector",
       "target": "SelectedCourseCard",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
       "target": "Selector",
       "type": "NoFilter"
     },
     {
-      "source": "ResearchProfiles",
+      "source": "ResearchWeightSelector",
+      "target": "SurveyComments",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchWeightSelector",
+      "target": "SurveyNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchWeightSelector",
+      "target": "SurveyScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ResearchWeightSelector",
       "target": "TeacherScores",
       "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "Evidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "Heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "Navigation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "Reasons",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "ResearchProfiles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "ResearchTrialRanks",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "ResearchTrialStatus",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "ResearchWeightSelector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "ScenarioNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "SelectedCourseCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "Selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "SurveyComments",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "SurveyNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "SurveyScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ScenarioEvidence",
+      "target": "TeacherScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "Evidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "Heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "Navigation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "Reasons",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "ScenarioNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "Selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "SurveyNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SelectedCourseCard",
+      "target": "TeacherScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "Evidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "Heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "Navigation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "Reasons",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "ResearchProfiles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "ResearchTrialRanks",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "ResearchTrialStatus",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "ResearchWeightSelector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "ScenarioEvidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "ScenarioNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "SelectedCourseCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "Selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "SurveyNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "SurveyScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyComments",
+      "target": "TeacherScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "Evidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "Heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "Navigation",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "Reasons",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "ResearchProfiles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "ResearchTrialRanks",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "ResearchTrialStatus",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "ResearchWeightSelector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "ScenarioEvidence",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "ScenarioNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "SelectedCourseCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "Selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "SurveyComments",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "SurveyNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "SurveyScores",
+      "target": "TeacherScores",
+      "type": "NoFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "Evidence",
+      "type": "DataFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "Reasons",
+      "type": "DataFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "ResearchProfiles",
+      "type": "DataFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "ResearchTrialRanks",
+      "type": "DataFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "ResearchTrialStatus",
+      "type": "NoFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "ResearchWeightSelector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "ScenarioEvidence",
+      "type": "DataFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "SelectedCourseCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "Selector",
+      "type": "NoFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "SurveyComments",
+      "type": "DataFilter"
+    },
+    {
+      "source": "TeacherScores",
+      "target": "SurveyScores",
+      "type": "DataFilter"
     }
   ]
 }

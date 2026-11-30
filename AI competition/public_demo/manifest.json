@@ -1,5 +1,5 @@
 {
-  "data_source": "synthetic-public-v1",
+  "data_source": "synthetic-shared-v2",
   "source": "hand-authored fictional scenarios; no real data read",
   "scoring": "src/recommend_teachers.py::rank_teachers (same five-component rules)",
   "term_order": [
@@ -25,12 +25,14 @@
     "1142",
     "1151"
   ],
-  "source_offerings": 25,
+  "source_offerings": 27,
   "courses": 4,
-  "candidate_course_rows": 10,
-  "evidence_links": 43,
+  "candidate_course_rows": 11,
+  "evidence_links": 45,
   "not_real_results": true,
   "external_connections": 0,
-  "research_fit_rows": 10,
-  "research_trial_rows": 30
+  "research_fit_rows": 11,
+  "research_trial_rows": 33,
+  "teachers": 7,
+  "agent_shared_case_version": "synthetic-shared-v2"
 }

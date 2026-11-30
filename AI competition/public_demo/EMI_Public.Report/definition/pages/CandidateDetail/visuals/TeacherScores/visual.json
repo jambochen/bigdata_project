@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "TeacherScores",
   "position": {
-    "x": 308,
-    "y": 76,
-    "width": 948,
-    "height": 210,
+    "x": 350,
+    "y": 80,
+    "width": 880,
+    "height": 180,
     "z": 1,
     "tabOrder": 2
   },

@@ -1,4 +1,4 @@
-"""Public Agent data are reproducible fictional full pools, separate from PBIX."""
+"""Power BI and Agent share reproducible fictional full pools and evidence IDs."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -21,6 +21,8 @@ class AgentDemoTests(unittest.TestCase):
             public = Path(__file__).resolve().parents[1] / "public_demo/agent_cases"
             for case in cases:
                 self.assertEqual(case, json.loads((public / f"{case['course_code']}.json").read_text(encoding="utf-8")))
+                pbi = public.parent / "cases" / f"{case['course_code']}.json"
+                self.assertEqual(case, json.loads(pbi.read_text(encoding="utf-8")))
                 for c in case["candidates"]:
                     self.assertTrue(c["name"].startswith("示例教師 "))
                     self.assertTrue(all(e["id"].startswith("PUBLIC-") for e in c["evidence"]))

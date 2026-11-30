@@ -149,6 +149,8 @@ def main():
     set_read_only_course(report, "SelectCourseCandidateDetail")
     from powerbi_research import install_actual
     install_actual(OUT)
+    from powerbi_scenarios import install
+    install(OUT, public=False)
     (OUT / "操作說明.md").write_text(
         "# 範例設計嫁接版：兩頁式 EMI 報表\n\n"
         "以 Power BI Desktop 開啟本目錄 EMI.pbip，完成原 SQL Server Windows 驗證與重新整理。\n"

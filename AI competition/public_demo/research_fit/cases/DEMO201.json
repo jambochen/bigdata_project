@@ -1,7 +1,7 @@
 {
   "course_code": "DEMO201",
-  "version": "synthetic-public-v1",
-  "candidate_fingerprint": "421bf1a7dce7eb9eea93644c3ea0c8712658d179d76fd57e8af83c6afea241ed",
+  "version": "synthetic-shared-v2",
+  "candidate_fingerprint": "4026d7307da7d090b78fe5e62279cee976a9ce8706030b0ce17e335adc817e97",
   "method_version": "research-lexical-v1",
   "method": "char TF-IDF (2–4 grams), versioned bilingual topic expansion, cosine",
   "course_content": {

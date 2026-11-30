@@ -1,6 +1,6 @@
 {
   "course_code": "DEMO301",
-  "version": "synthetic-public-v1",
+  "version": "synthetic-shared-v2",
   "candidates": [
     {
       "id": "PUBLIC-TE",
@@ -47,10 +47,10 @@
         "同課經驗": 0.0,
         "正式 EMI": 10.0,
         "英語授課": 3.0,
-        "相關課程": 7.36,
+        "相關課程": 7.4,
         "新近性": 10.0
       },
-      "total_score": 30.36,
+      "total_score": 30.4,
       "evidence": [
         {
           "id": "PUBLIC-O0013",
@@ -164,5 +164,6 @@
         }
       ]
     }
-  ]
+  ],
+  "candidate_pool_complete": true
 }

@@ -1,0 +1,248 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "SurveyScores",
+  "position": {
+    "x": 350,
+    "y": 465,
+    "width": 880,
+    "height": 165,
+    "z": 3,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "Teacher"
+                }
+              },
+              "queryRef": "TeacherSurvey.Teacher",
+              "displayName": "教師"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "AcceptanceText"
+                }
+              },
+              "queryRef": "TeacherSurvey.AcceptanceText",
+              "displayName": "接受程度"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "WillingnessText"
+                }
+              },
+              "queryRef": "TeacherSurvey.WillingnessText",
+              "displayName": "承接意願"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "ConfidenceText"
+                }
+              },
+              "queryRef": "TeacherSurvey.ConfidenceText",
+              "displayName": "自評準備"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "Contact"
+                }
+              },
+              "queryRef": "TeacherSurvey.Contact",
+              "displayName": "聯繫許可"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "Coverage"
+                }
+              },
+              "queryRef": "TeacherSurvey.Coverage",
+              "displayName": "有效題數"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "TeacherSurvey.Status",
+              "displayName": "填答狀態"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "SupportCountText"
+                }
+              },
+              "queryRef": "TeacherSurvey.SupportCountText",
+              "displayName": "支援項數"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TeacherSurvey"
+                    }
+                  },
+                  "Property": "Supports"
+                }
+              },
+              "queryRef": "TeacherSurvey.Supports",
+              "displayName": "支援需求，不扣分"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'情境二｜虛構教師問卷量化（三構面 0–100，各自解讀）'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#243746'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

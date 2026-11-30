@@ -1,8 +1,6 @@
-import asyncio
 import json
 import os
 import re
-from tempfile import TemporaryDirectory
 from pathlib import Path
 from decimal import Decimal
 from typing import Literal, Protocol
@@ -164,68 +162,6 @@ class LocalProvider:
         return explain_facts(case, Draft(reasons=choices), "local")
 
 
-class CodexProvider:
-    async def explain(self, case: ExplanationInput) -> Explanation:
-        prompt = EXPLANATION_TASK + "\n" + case.model_dump_json()
-        with TemporaryDirectory() as directory:
-            root = Path(directory)
-            schema = root / "schema.json"
-            output = root / "result.json"
-            schema.write_text(json.dumps(Draft.model_json_schema()), encoding="utf-8")
-            try:
-                process = await asyncio.create_subprocess_exec(
-                    "codex", "exec", "--ignore-user-config", "--ephemeral", "--sandbox", "read-only",
-                    "--skip-git-repo-check", "--output-schema", str(schema),
-                    "--output-last-message", str(output), "-", cwd=root,
-                    stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.DEVNULL,
-                    stderr=asyncio.subprocess.DEVNULL,
-                )
-            except FileNotFoundError:
-                raise HTTPException(503, "後端找不到 codex，請確認 CLI 已加入 PATH") from None
-            try:
-                await asyncio.wait_for(process.communicate(prompt.encode()), timeout=90)
-            except TimeoutError:
-                raise HTTPException(504, "Codex 回應逾時，請稍後重試") from None
-            finally:
-                if process.returncode is None:
-                    process.kill()
-                    await process.wait()
-            if process.returncode or not output.is_file():
-                raise HTTPException(502, "Codex 執行失敗，請在後端帳號檢查 codex login status 與網路連線")
-            draft = Draft.model_validate_json(output.read_bytes())
-            return explain_facts(case, draft, "codex")
-
-
-class AzureProvider:
-    def __init__(self):
-        self.endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip().rstrip("/")
-        self.key = os.getenv("AZURE_OPENAI_API_KEY", "").strip()
-        self.model = os.getenv("AZURE_OPENAI_DEPLOYMENT", "").strip()
-
-    async def explain(self, case: ExplanationInput) -> Explanation:
-        missing = [name for name, value in (("AZURE_OPENAI_ENDPOINT", self.endpoint),
-            ("AZURE_OPENAI_API_KEY", self.key), ("AZURE_OPENAI_DEPLOYMENT", self.model)) if not value]
-        if missing:
-            raise HTTPException(503, "Azure 尚未設定：" + "、".join(missing) + "；仍可查看候選與證據")
-        if not self.endpoint.startswith("https://"):
-            raise HTTPException(503, "Azure endpoint 必須是 HTTPS 資源根網址")
-        payload = {
-            "model": self.model,
-            "messages": [
-                {"role": "system", "content": EXPLANATION_TASK},
-                {"role": "user", "content": case.model_dump_json()},
-            ],
-            "response_format": {"type": "json_schema", "json_schema": {
-                "name": "candidate_explanation", "strict": True, "schema": Draft.model_json_schema(),
-            }},
-        }
-        async with httpx.AsyncClient(timeout=25) as client:
-            response = await client.post(self.endpoint + "/openai/v1/chat/completions", headers={"api-key": self.key}, json=payload)
-            response.raise_for_status()
-        content = response.json()["choices"][0]["message"]["content"]
-        return explain_facts(case, Draft.model_validate_json(content), "azure")
-
-
 def create_app(repo: CourseRepository, provider: ExplanationProvider, actual: CourseRepository | None = None) -> FastAPI:
     app = FastAPI(title="EMI 師資證據助理")
 
@@ -269,10 +205,7 @@ def create_app(repo: CourseRepository, provider: ExplanationProvider, actual: Co
     return app
 
 
-mode = os.getenv("EXPLANATION_MODE", "local")
-providers = {"local": LocalProvider, "azure": AzureProvider, "codex": CodexProvider}
-if mode not in providers:
-    raise ValueError("EXPLANATION_MODE must be local, azure or codex")
+# Model providers are intentionally removed; old environment values cannot enable them.
 actual_path = Path(__file__).resolve().parents[1] / "outputs/demo/CE2005.json"
-app = create_app(DemoRepository(), providers[mode](),
+app = create_app(DemoRepository(), LocalProvider(),
                  ActualRepository(actual_path.parent) if actual_path.parent.is_dir() else None)

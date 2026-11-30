@@ -1,6 +1,6 @@
 {
   "course_code": "DEMO101",
-  "version": "synthetic-public-v1",
+  "version": "synthetic-shared-v2",
   "candidates": [
     {
       "id": "PUBLIC-TA",
@@ -9,10 +9,10 @@
         "同課經驗": 29.0,
         "正式 EMI": 26.67,
         "英語授課": 12.0,
-        "相關課程": 7.05,
+        "相關課程": 6.9,
         "新近性": 9.5
       },
-      "total_score": 84.22,
+      "total_score": 84.07,
       "evidence": [
         {
           "id": "PUBLIC-O0001",
@@ -95,16 +95,46 @@
       ]
     },
     {
+      "id": "PUBLIC-TG",
+      "name": "示例教師 G",
+      "scores": {
+        "同課經驗": 23.33,
+        "正式 EMI": 0.0,
+        "英語授課": 5.0,
+        "相關課程": 0.0,
+        "新近性": 10.0
+      },
+      "total_score": 38.33,
+      "evidence": [
+        {
+          "id": "PUBLIC-O0026",
+          "term": "1131",
+          "course_code": "DEMO101",
+          "course": "資料結構基礎",
+          "language": "國語",
+          "emi": "未知"
+        },
+        {
+          "id": "PUBLIC-O0027",
+          "term": "1151",
+          "course_code": "DEMO101",
+          "course": "資料結構基礎",
+          "language": "英語",
+          "emi": "未知"
+        }
+      ]
+    },
+    {
       "id": "PUBLIC-TB",
       "name": "示例教師 B",
       "scores": {
         "同課經驗": 25.0,
         "正式 EMI": 0.0,
         "英語授課": 1.0,
-        "相關課程": 5.39,
+        "相關課程": 5.23,
         "新近性": 6.5
       },
-      "total_score": 37.89,
+      "total_score": 37.73,
       "evidence": [
         {
           "id": "PUBLIC-O0006",
@@ -156,5 +186,6 @@
         }
       ]
     }
-  ]
+  ],
+  "candidate_pool_complete": true
 }

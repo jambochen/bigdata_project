@@ -1,0 +1,65 @@
+{
+  "version": "fictional-emi-survey-v1",
+  "synthetic": true,
+  "scale": {
+    "1": "非常不同意",
+    "2": "不同意",
+    "3": "普通",
+    "4": "同意",
+    "5": "非常同意"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "我認同在合適的專業課程採用英語授課。",
+      "dimension": "acceptance"
+    },
+    {
+      "id": "Q2",
+      "text": "在教學目標不變的前提下，我願意考慮增加英語授課。",
+      "dimension": "acceptance"
+    },
+    {
+      "id": "Q3",
+      "text": "我願意參與系所對 EMI 課程規劃的討論。",
+      "dimension": "acceptance"
+    },
+    {
+      "id": "Q4",
+      "text": "未來一學年，我願意就自己熟悉的課程洽談 EMI 授課安排。",
+      "dimension": "willingness"
+    },
+    {
+      "id": "Q5",
+      "text": "若有適當支援，我願意承接一門 EMI 課程。",
+      "dimension": "willingness"
+    },
+    {
+      "id": "Q6",
+      "text": "若系所提出邀請，我有意願進一步討論 EMI 授課條件。",
+      "dimension": "willingness"
+    },
+    {
+      "id": "Q7",
+      "text": "我自認能以英語清楚說明自己熟悉的專業概念。",
+      "dimension": "confidence"
+    },
+    {
+      "id": "Q8",
+      "text": "我自認能以英語引導課堂討論及回應提問。",
+      "dimension": "confidence"
+    },
+    {
+      "id": "Q9",
+      "text": "我自認能準備合適的英語教材與評量說明。",
+      "dimension": "confidence"
+    }
+  ],
+  "support_choices": {
+    "ta": "雙語／EMI 助教",
+    "materials": "教材與語言編修",
+    "training": "教學培訓與觀課",
+    "workload": "備課時間或授課負荷協調",
+    "student_support": "學生語言與學習支援"
+  }
+}
