@@ -40,10 +40,11 @@
                       "Entity": "Candidates"
                     }
                   },
-                  "Property": "SelectedCourseScore"
+                  "Property": "SelectedCourseIntegratedScore"
                 }
               },
-              "queryRef": "Candidates.SelectedCourseScore"
+              "queryRef": "Candidates.SelectedCourseIntegratedScore",
+              "displayName": "整合洽詢分數"
             }
           ]
         }
@@ -58,7 +59,7 @@
                     "Entity": "Candidates"
                   }
                 },
-                "Property": "SelectedCourseScore"
+                "Property": "SelectedCourseIntegratedScore"
               }
             },
             "direction": "Descending"
@@ -150,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'示例教師分數（高 → 低）｜請先選單一課程'"
+                  "Value": "'整合洽詢分數（高→低）｜授課60%＋研究20%＋問卷20%；缺資料留白'"
                 }
               }
             }

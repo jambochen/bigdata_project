@@ -1,0 +1,251 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "IntegratedBreakdown",
+  "position": {
+    "x": 350,
+    "y": 280,
+    "width": 880,
+    "height": 155,
+    "z": 3,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "RankText"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.RankText",
+              "displayName": "洽詢名次"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "Teacher"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.Teacher",
+              "displayName": "教師"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "ScoreText"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.ScoreText",
+              "displayName": "整合分數"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "HistoryContribution"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.HistoryContribution",
+              "displayName": "授課貢獻60%"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "ResearchContribution"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.ResearchContribution",
+              "displayName": "研究貢獻20%"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "SurveyContribution"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.SurveyContribution",
+              "displayName": "問卷貢獻20%"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.Status",
+              "displayName": "狀態"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IntegratedRecommendation"
+                    }
+                  },
+                  "Property": "Missing"
+                }
+              },
+              "queryRef": "IntegratedRecommendation.Missing",
+              "displayName": "資料缺口／人工核對"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "IntegratedRecommendation"
+                  }
+                },
+                "Property": "RankText"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'整合計分明細｜缺答不補零；未同意聯繫不列洽詢'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#243746'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

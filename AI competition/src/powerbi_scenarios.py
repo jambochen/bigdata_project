@@ -57,19 +57,20 @@ def tables_for(candidates, cases, public):
     return output
 
 
-def install_model(semantic, tables):
+def install_model(semantic, tables, schemas=None):
+    schemas = schemas or TYPES
     def m(name):
-        types = TYPES[name]
+        types = schemas[name]
         kinds = {"string": "type text", "double": "type number", "int64": "Int64.Type"}
         return ["let", "    Source = #table({" + ", ".join(m_literal(c) for c in types) + "}, {",
                 ",\n".join("        {" + ", ".join(m_literal(r[c]) for c in types) + "}" for r in tables[name]),
                 "    }),", "    Typed = Table.TransformColumnTypes(Source, {" + ", ".join("{" + m_literal(c) + ", " + kinds[t] + "}" for c, t in types.items()) + "})", "in", "    Typed"]
-    identifiers = {name: str(uuid.uuid5(uuid.NAMESPACE_URL, "emi-scenario:" + name)) for name in TYPES}
+    identifiers = {name: str(uuid.uuid5(uuid.NAMESPACE_URL, "emi-scenario:" + name)) for name in schemas}
     bim = semantic / "model.bim"
     if bim.is_file():
         model = json.loads(bim.read_text(encoding="utf-8-sig"))
-        model["model"]["tables"] = [t for t in model["model"]["tables"] if t["name"] not in TYPES]
-        for name, cols in TYPES.items():
+        model["model"]["tables"] = [t for t in model["model"]["tables"] if t["name"] not in schemas]
+        for name, cols in schemas.items():
             model["model"]["tables"].append({"name": name,
                 "columns": [{"name": c, "sourceColumn": c, "dataType": t, "summarizeBy": "none"} for c, t in cols.items()],
                 "partitions": [{"name": name, "mode": "import", "source": {"type": "m", "expression": m(name)}}]})
@@ -77,12 +78,12 @@ def install_model(semantic, tables):
             table["measures"] = [v for v in table.get("measures", []) if v["name"] != "AgentLaunchUrl"]
         rel = [r for r in model["model"].get("relationships", []) if r["name"] not in identifiers.values()]
         rel += [{"name": identifiers[name], "fromTable": name, "fromColumn": "CandidateKey",
-                 "toTable": "Candidates", "toColumn": "CandidateKey", "crossFilteringBehavior": "oneDirection"} for name in TYPES]
+                 "toTable": "Candidates", "toColumn": "CandidateKey", "crossFilteringBehavior": "oneDirection"} for name in schemas]
         model["model"]["relationships"] = rel
         save(bim, model)
     else:
         definition = semantic / "definition"
-        for name, cols in TYPES.items():
+        for name, cols in schemas.items():
             text = [f"table {name}"]
             for c, t in cols.items():
                 text += [f"\n\tcolumn {c}", f"\t\tdataType: {t}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: {c}"]
@@ -90,7 +91,7 @@ def install_model(semantic, tables):
             text += ["\t\t\t\t" + line for part in m(name) for line in part.splitlines()]
             (definition / f"tables/{name}.tmdl").write_text("\n".join(text) + "\n", encoding="utf-8")
         p = definition / "model.tmdl"; text = p.read_text(encoding="utf-8-sig")
-        for name in TYPES:
+        for name in schemas:
             if f"ref table {name}\n" not in text: text += f"\nref table {name}\n"
         p.write_text(text, encoding="utf-8")
         p = definition / "relationships.tmdl"; text = p.read_text(encoding="utf-8-sig")
@@ -184,6 +185,8 @@ def install(destination, public):
     install_model(destination / f"{prefix}.SemanticModel", tables)
     install_page(destination / f"{prefix}.Report", public)
     for name, rows in tables.items():save(destination / f"data/{name}.json", rows)
+    from powerbi_integrated import install as install_integrated
+    install_integrated(destination, public, candidates=candidates, cases=cases)
     return tables
 
 

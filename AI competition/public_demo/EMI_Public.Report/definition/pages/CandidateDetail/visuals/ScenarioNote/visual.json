@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "兩個情境：授課證據比較／問卷量化。無語言模型、無詢問 AI 連結。向下捲動可看研究專長。",
+                    "value": "整合順位：授課60%＋研究20%＋問卷20%。權重為未校準的展示設定；缺資料不補零。",
                     "textStyle": {
                       "fontFamily": "Microsoft JhengHei",
                       "fontSize": "11pt",

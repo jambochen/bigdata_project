@@ -56,7 +56,7 @@ def score_response(response):
             "comment_review_required": bool(note),
             "status": "未同意分析" if not consent else "完整填答" if len(answers) == 9 else "部分填答",
             "limitations": ["自編展示問卷，尚未驗證信效度。", "分數是自陳量尺，非英語能力或教學成效。",
-                            "勾選支援需求不扣分；文字提及不等於正負面態度。", "不與授課證據分數相加。"]}
+                            "勾選支援需求不扣分；文字提及不等於正負面態度。", "三構面可作整合評分的問卷分項；不修改原歷史證據分數。"]}
 
 
 def load_scores(source="synthetic"):

@@ -8,6 +8,7 @@ from typing import Literal
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from backend.smaa import SMAAOptions, analyze
+from backend.integrated_scoring import IntegrationWeights
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -65,8 +66,26 @@ class EvidenceRequest(BaseModel):
     smaa: SMAAOptions = Field(default_factory=SMAAOptions)
 
 
+class IntegratedRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    course_code: str = Field(pattern=r"^[A-Z][A-Z0-9_-]{1,31}$")
+    data_source: Literal["synthetic", "actual"] = "synthetic"
+    weights: IntegrationWeights = Field(default_factory=IntegrationWeights)
+
+
 def register_agent_routes(app):
     gate = asyncio.Semaphore(1)
+
+    @app.post("/api/assistant/integrated")
+    async def integrated(request: IntegratedRequest):
+        from backend.integrated_scoring import integrated_recommendation
+        case = load_case(request.course_code, request.data_source)
+        try:
+            async with gate:
+                return await asyncio.to_thread(integrated_recommendation, case, request.data_source,
+                                               weights=request.weights)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from None
 
     @app.get("/api/agent/status")
     async def status():

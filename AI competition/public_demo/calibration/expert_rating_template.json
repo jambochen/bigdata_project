@@ -1,0 +1,17 @@
+[
+  {
+    "term": null,
+    "course_code": null,
+    "candidate_id": null,
+    "history_score": null,
+    "research_score": null,
+    "questionnaire_score": null,
+    "history_asof_term": null,
+    "research_asof_term": null,
+    "survey_asof_term": null,
+    "label_available_term": null,
+    "expert_score": null,
+    "expert_count": null,
+    "source_kind": "actual_expert"
+  }
+]

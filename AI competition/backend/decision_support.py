@@ -54,4 +54,4 @@ def questionnaire_analysis(case, source="synthetic"):
             "tools": ["validate_questionnaire", "score_three_dimensions", "list_support_requests"],
             "limitations": ["本次所有問卷題項與回答均為自行虛構，尚未發放或驗證。",
                             "缺答不補零；未同意分析不計分；未知聯繫許可不推定為同意。",
-                            "僅列三構面與支援需求，不產生綜合適任分數或修改教師排序。"]}
+                            "保留原五構面歷史分數；三來源整合洽詢排序另行顯示，非適任分數。"]}

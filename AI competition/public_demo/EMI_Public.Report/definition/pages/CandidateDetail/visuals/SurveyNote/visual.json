@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "問卷與回答完全虛構，未驗證信效度；缺答不補零，三構面不加入授課總分。",
+                    "value": "虛構問卷：三構面平均後占20%；支援需求不扣分。既有回測尚未驗證本整合模型。",
                     "textStyle": {
                       "fontFamily": "Microsoft JhengHei",
                       "fontSize": "11pt",

@@ -296,7 +296,9 @@ def build(destination: Path = PUBLIC):
         "candidate_course_rows": len(tables["Candidates"]), "evidence_links": len(tables["Evidence"]),
         "not_real_results": True, "external_connections": 0,
         "research_fit_rows": len(research["ResearchFit"]), "research_trial_rows": len(research["ResearchTrials"]),
-        "teachers": len({r["instructor_name"] for r in rows}), "agent_shared_case_version": VERSION}
+        "teachers": len({r["instructor_name"] for r in rows}), "agent_shared_case_version": VERSION, "semantic_tables": 10,
+        "integrated_scoring_version": "integrated-evidence-research-survey-v1",
+        "integrated_weights": {"history": .6, "research": .2, "questionnaire": .2}, "weights_validated": False}
     save(destination / "manifest.json", audit)
     return audit
 

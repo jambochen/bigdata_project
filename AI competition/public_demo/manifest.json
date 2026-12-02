@@ -34,5 +34,13 @@
   "research_fit_rows": 11,
   "research_trial_rows": 33,
   "teachers": 7,
-  "agent_shared_case_version": "synthetic-shared-v2"
+  "agent_shared_case_version": "synthetic-shared-v2",
+  "integrated_scoring_version": "integrated-evidence-research-survey-v1",
+  "integrated_weights": {
+    "history": 0.6,
+    "research": 0.2,
+    "questionnaire": 0.2
+  },
+  "weights_validated": false,
+  "semantic_tables": 10
 }

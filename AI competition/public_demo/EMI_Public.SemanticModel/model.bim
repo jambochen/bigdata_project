@@ -150,6 +150,11 @@
             "name": "SelectedCourseScore",
             "formatString": "0.00",
             "expression": "IF(HASONEVALUE(Courses[CourseCode]), MAX(Candidates[TotalScore]), BLANK())"
+          },
+          {
+            "name": "SelectedCourseIntegratedScore",
+            "expression": "IF(HASONEVALUE(Courses[CourseCode]), MAX(IntegratedRecommendation[RankableScore]), BLANK())",
+            "formatString": "0.00"
           }
         ]
       },
@@ -653,6 +658,132 @@
           }
         ],
         "measures": []
+      },
+      {
+        "name": "IntegratedRecommendation",
+        "columns": [
+          {
+            "name": "CandidateKey",
+            "sourceColumn": "CandidateKey",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CourseCode",
+            "sourceColumn": "CourseCode",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Teacher",
+            "sourceColumn": "Teacher",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "sourceColumn": "Status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Missing",
+            "sourceColumn": "Missing",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weights",
+            "sourceColumn": "Weights",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ScoreText",
+            "sourceColumn": "ScoreText",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RankText",
+            "sourceColumn": "RankText",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HistoryScore",
+            "sourceColumn": "HistoryScore",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ResearchScore",
+            "sourceColumn": "ResearchScore",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SurveyScore",
+            "sourceColumn": "SurveyScore",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "HistoryContribution",
+            "sourceColumn": "HistoryContribution",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ResearchContribution",
+            "sourceColumn": "ResearchContribution",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SurveyContribution",
+            "sourceColumn": "SurveyContribution",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IntegratedScore",
+            "sourceColumn": "IntegratedScore",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RankableScore",
+            "sourceColumn": "RankableScore",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IntegratedRank",
+            "sourceColumn": "IntegratedRank",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "IntegratedRecommendation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"CandidateKey\", \"CourseCode\", \"Teacher\", \"Status\", \"Missing\", \"Weights\", \"ScoreText\", \"RankText\", \"HistoryScore\", \"ResearchScore\", \"SurveyScore\", \"HistoryContribution\", \"ResearchContribution\", \"SurveyContribution\", \"IntegratedScore\", \"RankableScore\", \"IntegratedRank\"}, {",
+                "        {\"DEMO101|PUBLIC-TA\", \"DEMO101\", \"示例教師 A\", \"整合完成，可供洽詢比較\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"73.53\", \"01\", 84.07, 34.91, 80.56, 50.44, 6.98, 16.11, 73.53, 73.53, 1},\n        {\"DEMO101|PUBLIC-TC\", \"DEMO101\", \"示例教師 C\", \"整合完成，可供洽詢比較\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"44.15\", \"02\", 47.34, 6.55, 72.22, 28.4, 1.31, 14.44, 44.15, 44.15, 2},\n        {\"DEMO101|PUBLIC-TG\", \"DEMO101\", \"示例教師 G\", \"資料不足，尚未整合\", \"問卷構面缺答：willingness\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"未完成\", \"未列洽詢\", 38.33, 47.75, null, 23.0, 9.55, null, null, null, null},\n        {\"DEMO101|PUBLIC-TB\", \"DEMO101\", \"示例教師 B\", \"資料不足，尚未整合\", \"無已同意分析且可對應的問卷\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"未完成\", \"未列洽詢\", 37.73, 6.05, null, 22.64, 1.21, null, null, null, null},\n        {\"DEMO201|PUBLIC-TC\", \"DEMO201\", \"示例教師 C\", \"整合完成，可供洽詢比較\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"67.81\", \"01\", 65.66, 69.84, 72.22, 39.4, 13.97, 14.44, 67.81, 67.81, 1},\n        {\"DEMO201|PUBLIC-TD\", \"DEMO201\", \"示例教師 D\", \"不同意聯繫，不列洽詢\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"46.31\", \"未列洽詢\", 57.07, 7.57, 52.78, 34.24, 1.51, 10.56, 46.31, null, null},\n        {\"DEMO201|PUBLIC-TE\", \"DEMO201\", \"示例教師 E\", \"整合完成，可供洽詢比較\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"35.03\", \"02\", 30.84, 4.83, 77.78, 18.5, 0.97, 15.56, 35.03, 35.03, 2},\n        {\"DEMO301|PUBLIC-TE\", \"DEMO301\", \"示例教師 E\", \"整合完成，可供洽詢比較\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"59.69\", \"01\", 62.33, 33.63, 77.78, 37.4, 6.73, 15.56, 59.69, 59.69, 1},\n        {\"DEMO301|PUBLIC-TD\", \"DEMO301\", \"示例教師 D\", \"不同意聯繫，不列洽詢\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"39.52\", \"未列洽詢\", 30.4, 53.59, 52.78, 18.24, 10.72, 10.56, 39.52, null, null},\n        {\"DEMO301|PUBLIC-TB\", \"DEMO301\", \"示例教師 B\", \"資料不足，尚未整合\", \"無已同意分析且可對應的問卷\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"未完成\", \"未列洽詢\", 27.33, 6.59, null, 16.4, 1.32, null, null, null, null},\n        {\"DEMO401|PUBLIC-TF\", \"DEMO401\", \"示例教師 F\", \"聯繫許可待確認，未列洽詢\", \"正式資格、當期負荷與時段仍待人工核對\", \"授課60%／研究20%／問卷20%（展示設定，未校準）\", \"49.10\", \"未列洽詢\", 33.33, 78.85, 66.66, 20.0, 15.77, 13.33, 49.1, null, null}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"CandidateKey\", type text}, {\"CourseCode\", type text}, {\"Teacher\", type text}, {\"Status\", type text}, {\"Missing\", type text}, {\"Weights\", type text}, {\"ScoreText\", type text}, {\"RankText\", type text}, {\"HistoryScore\", type number}, {\"ResearchScore\", type number}, {\"SurveyScore\", type number}, {\"HistoryContribution\", type number}, {\"ResearchContribution\", type number}, {\"SurveyContribution\", type number}, {\"IntegratedScore\", type number}, {\"RankableScore\", type number}, {\"IntegratedRank\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
       }
     ],
     "relationships": [
@@ -715,6 +846,14 @@
       {
         "name": "b7290fcd-5138-53fe-8ea6-30c51de67421",
         "fromTable": "TeacherSurvey",
+        "fromColumn": "CandidateKey",
+        "toTable": "Candidates",
+        "toColumn": "CandidateKey",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "a430d3ce-3019-5450-8eff-08d633ea408a",
+        "fromTable": "IntegratedRecommendation",
         "fromColumn": "CandidateKey",
         "toTable": "Candidates",
         "toColumn": "CandidateKey",

@@ -1,0 +1,466 @@
+{
+  "synthetic": true,
+  "weights": {
+    "history": 0.6,
+    "research": 0.2,
+    "questionnaire": 0.2
+  },
+  "courses": {
+    "DEMO101": {
+      "course_code": "DEMO101",
+      "case_version": "synthetic-shared-v2",
+      "scoring_version": "integrated-evidence-research-survey-v1",
+      "source": "synthetic",
+      "weights": {
+        "history": 0.6,
+        "research": 0.2,
+        "questionnaire": 0.2
+      },
+      "weights_validated": false,
+      "questionnaire_rule": "三構面完整才等權平均；每構面三題，支援需求不扣分。",
+      "candidate_count": 4,
+      "rankable_count": 2,
+      "candidates": [
+        {
+          "candidate_id": "PUBLIC-TA",
+          "name": "示例教師 A",
+          "components": {
+            "history": 84.07,
+            "research": 34.91,
+            "questionnaire": 80.56
+          },
+          "weighted_contributions": {
+            "history": 50.44,
+            "research": 6.98,
+            "questionnaire": 16.11
+          },
+          "integrated_score": 73.53,
+          "integrated_rank": 1,
+          "rankable_score": 73.53,
+          "status": "ready",
+          "status_label": "整合完成，可供洽詢比較",
+          "missing": [],
+          "contact_permission": true,
+          "survey_response_id": "FICTIONAL-SURVEY-A",
+          "history_evidence_ids": [
+            "PUBLIC-O0001",
+            "PUBLIC-O0002",
+            "PUBLIC-O0004",
+            "PUBLIC-O0003",
+            "PUBLIC-O0005"
+          ],
+          "research_profile_id": "FICTIONAL-A",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        },
+        {
+          "candidate_id": "PUBLIC-TC",
+          "name": "示例教師 C",
+          "components": {
+            "history": 47.34,
+            "research": 6.55,
+            "questionnaire": 72.22
+          },
+          "weighted_contributions": {
+            "history": 28.4,
+            "research": 1.31,
+            "questionnaire": 14.44
+          },
+          "integrated_score": 44.15,
+          "integrated_rank": 2,
+          "rankable_score": 44.15,
+          "status": "ready",
+          "status_label": "整合完成，可供洽詢比較",
+          "missing": [],
+          "contact_permission": true,
+          "survey_response_id": "FICTIONAL-SURVEY-C",
+          "history_evidence_ids": [
+            "PUBLIC-O0011",
+            "PUBLIC-O0010",
+            "PUBLIC-O0012"
+          ],
+          "research_profile_id": "FICTIONAL-C",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        },
+        {
+          "candidate_id": "PUBLIC-TB",
+          "name": "示例教師 B",
+          "components": {
+            "history": 37.73,
+            "research": 6.05,
+            "questionnaire": null
+          },
+          "weighted_contributions": {
+            "history": 22.64,
+            "research": 1.21,
+            "questionnaire": null
+          },
+          "integrated_score": null,
+          "integrated_rank": null,
+          "rankable_score": null,
+          "status": "missing_data",
+          "status_label": "資料不足，尚未整合",
+          "missing": [
+            "無已同意分析且可對應的問卷"
+          ],
+          "contact_permission": null,
+          "survey_response_id": "FICTIONAL-SURVEY-B",
+          "history_evidence_ids": [
+            "PUBLIC-O0006",
+            "PUBLIC-O0007",
+            "PUBLIC-O0020",
+            "PUBLIC-O0008",
+            "PUBLIC-O0009",
+            "PUBLIC-O0021"
+          ],
+          "research_profile_id": "FICTIONAL-B",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        },
+        {
+          "candidate_id": "PUBLIC-TG",
+          "name": "示例教師 G",
+          "components": {
+            "history": 38.33,
+            "research": 47.75,
+            "questionnaire": null
+          },
+          "weighted_contributions": {
+            "history": 23.0,
+            "research": 9.55,
+            "questionnaire": null
+          },
+          "integrated_score": null,
+          "integrated_rank": null,
+          "rankable_score": null,
+          "status": "missing_data",
+          "status_label": "資料不足，尚未整合",
+          "missing": [
+            "問卷構面缺答：willingness"
+          ],
+          "contact_permission": null,
+          "survey_response_id": "FICTIONAL-SURVEY-G",
+          "history_evidence_ids": [
+            "PUBLIC-O0026",
+            "PUBLIC-O0027"
+          ],
+          "research_profile_id": "FICTIONAL-G",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        }
+      ],
+      "shortlist": [
+        "PUBLIC-TA",
+        "PUBLIC-TC"
+      ],
+      "limitations": [
+        "60/20/20 為展示預設，尚未經專家校準或以真實問卷驗證。",
+        "整合分數是洽詢比較指標，非教學品質、正式資格或適任機率。",
+        "現有滾動回測僅驗證歷史授課模型，不是此三來源整合評分的效果驗證。",
+        "未同意分析或缺資料不補零；未取得聯繫許可不列洽詢名次。",
+        "研究專長與歷史相關課程可能重複計分，仍需專家檢查。"
+      ]
+    },
+    "DEMO201": {
+      "course_code": "DEMO201",
+      "case_version": "synthetic-shared-v2",
+      "scoring_version": "integrated-evidence-research-survey-v1",
+      "source": "synthetic",
+      "weights": {
+        "history": 0.6,
+        "research": 0.2,
+        "questionnaire": 0.2
+      },
+      "weights_validated": false,
+      "questionnaire_rule": "三構面完整才等權平均；每構面三題，支援需求不扣分。",
+      "candidate_count": 3,
+      "rankable_count": 2,
+      "candidates": [
+        {
+          "candidate_id": "PUBLIC-TC",
+          "name": "示例教師 C",
+          "components": {
+            "history": 65.66,
+            "research": 69.84,
+            "questionnaire": 72.22
+          },
+          "weighted_contributions": {
+            "history": 39.4,
+            "research": 13.97,
+            "questionnaire": 14.44
+          },
+          "integrated_score": 67.81,
+          "integrated_rank": 1,
+          "rankable_score": 67.81,
+          "status": "ready",
+          "status_label": "整合完成，可供洽詢比較",
+          "missing": [],
+          "contact_permission": true,
+          "survey_response_id": "FICTIONAL-SURVEY-C",
+          "history_evidence_ids": [
+            "PUBLIC-O0011",
+            "PUBLIC-O0010",
+            "PUBLIC-O0012"
+          ],
+          "research_profile_id": "FICTIONAL-C",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        },
+        {
+          "candidate_id": "PUBLIC-TE",
+          "name": "示例教師 E",
+          "components": {
+            "history": 30.84,
+            "research": 4.83,
+            "questionnaire": 77.78
+          },
+          "weighted_contributions": {
+            "history": 18.5,
+            "research": 0.97,
+            "questionnaire": 15.56
+          },
+          "integrated_score": 35.03,
+          "integrated_rank": 2,
+          "rankable_score": 35.03,
+          "status": "ready",
+          "status_label": "整合完成，可供洽詢比較",
+          "missing": [],
+          "contact_permission": true,
+          "survey_response_id": "FICTIONAL-SURVEY-E",
+          "history_evidence_ids": [
+            "PUBLIC-O0017",
+            "PUBLIC-O0018",
+            "PUBLIC-O0019"
+          ],
+          "research_profile_id": "FICTIONAL-E",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        },
+        {
+          "candidate_id": "PUBLIC-TD",
+          "name": "示例教師 D",
+          "components": {
+            "history": 57.07,
+            "research": 7.57,
+            "questionnaire": 52.78
+          },
+          "weighted_contributions": {
+            "history": 34.24,
+            "research": 1.51,
+            "questionnaire": 10.56
+          },
+          "integrated_score": 46.31,
+          "integrated_rank": null,
+          "rankable_score": null,
+          "status": "do_not_contact",
+          "status_label": "不同意聯繫，不列洽詢",
+          "missing": [],
+          "contact_permission": false,
+          "survey_response_id": "FICTIONAL-SURVEY-D",
+          "history_evidence_ids": [
+            "PUBLIC-O0013",
+            "PUBLIC-O0014",
+            "PUBLIC-O0022",
+            "PUBLIC-O0015",
+            "PUBLIC-O0016",
+            "PUBLIC-O0023"
+          ],
+          "research_profile_id": "FICTIONAL-D",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        }
+      ],
+      "shortlist": [
+        "PUBLIC-TC",
+        "PUBLIC-TE"
+      ],
+      "limitations": [
+        "60/20/20 為展示預設，尚未經專家校準或以真實問卷驗證。",
+        "整合分數是洽詢比較指標，非教學品質、正式資格或適任機率。",
+        "現有滾動回測僅驗證歷史授課模型，不是此三來源整合評分的效果驗證。",
+        "未同意分析或缺資料不補零；未取得聯繫許可不列洽詢名次。",
+        "研究專長與歷史相關課程可能重複計分，仍需專家檢查。"
+      ]
+    },
+    "DEMO301": {
+      "course_code": "DEMO301",
+      "case_version": "synthetic-shared-v2",
+      "scoring_version": "integrated-evidence-research-survey-v1",
+      "source": "synthetic",
+      "weights": {
+        "history": 0.6,
+        "research": 0.2,
+        "questionnaire": 0.2
+      },
+      "weights_validated": false,
+      "questionnaire_rule": "三構面完整才等權平均；每構面三題，支援需求不扣分。",
+      "candidate_count": 3,
+      "rankable_count": 1,
+      "candidates": [
+        {
+          "candidate_id": "PUBLIC-TE",
+          "name": "示例教師 E",
+          "components": {
+            "history": 62.33,
+            "research": 33.63,
+            "questionnaire": 77.78
+          },
+          "weighted_contributions": {
+            "history": 37.4,
+            "research": 6.73,
+            "questionnaire": 15.56
+          },
+          "integrated_score": 59.69,
+          "integrated_rank": 1,
+          "rankable_score": 59.69,
+          "status": "ready",
+          "status_label": "整合完成，可供洽詢比較",
+          "missing": [],
+          "contact_permission": true,
+          "survey_response_id": "FICTIONAL-SURVEY-E",
+          "history_evidence_ids": [
+            "PUBLIC-O0017",
+            "PUBLIC-O0018",
+            "PUBLIC-O0019"
+          ],
+          "research_profile_id": "FICTIONAL-E",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        },
+        {
+          "candidate_id": "PUBLIC-TB",
+          "name": "示例教師 B",
+          "components": {
+            "history": 27.33,
+            "research": 6.59,
+            "questionnaire": null
+          },
+          "weighted_contributions": {
+            "history": 16.4,
+            "research": 1.32,
+            "questionnaire": null
+          },
+          "integrated_score": null,
+          "integrated_rank": null,
+          "rankable_score": null,
+          "status": "missing_data",
+          "status_label": "資料不足，尚未整合",
+          "missing": [
+            "無已同意分析且可對應的問卷"
+          ],
+          "contact_permission": null,
+          "survey_response_id": "FICTIONAL-SURVEY-B",
+          "history_evidence_ids": [
+            "PUBLIC-O0006",
+            "PUBLIC-O0007",
+            "PUBLIC-O0020",
+            "PUBLIC-O0008",
+            "PUBLIC-O0009",
+            "PUBLIC-O0021"
+          ],
+          "research_profile_id": "FICTIONAL-B",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        },
+        {
+          "candidate_id": "PUBLIC-TD",
+          "name": "示例教師 D",
+          "components": {
+            "history": 30.4,
+            "research": 53.59,
+            "questionnaire": 52.78
+          },
+          "weighted_contributions": {
+            "history": 18.24,
+            "research": 10.72,
+            "questionnaire": 10.56
+          },
+          "integrated_score": 39.52,
+          "integrated_rank": null,
+          "rankable_score": null,
+          "status": "do_not_contact",
+          "status_label": "不同意聯繫，不列洽詢",
+          "missing": [],
+          "contact_permission": false,
+          "survey_response_id": "FICTIONAL-SURVEY-D",
+          "history_evidence_ids": [
+            "PUBLIC-O0013",
+            "PUBLIC-O0014",
+            "PUBLIC-O0022",
+            "PUBLIC-O0015",
+            "PUBLIC-O0016",
+            "PUBLIC-O0023"
+          ],
+          "research_profile_id": "FICTIONAL-D",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        }
+      ],
+      "shortlist": [
+        "PUBLIC-TE"
+      ],
+      "limitations": [
+        "60/20/20 為展示預設，尚未經專家校準或以真實問卷驗證。",
+        "整合分數是洽詢比較指標，非教學品質、正式資格或適任機率。",
+        "現有滾動回測僅驗證歷史授課模型，不是此三來源整合評分的效果驗證。",
+        "未同意分析或缺資料不補零；未取得聯繫許可不列洽詢名次。",
+        "研究專長與歷史相關課程可能重複計分，仍需專家檢查。"
+      ]
+    },
+    "DEMO401": {
+      "course_code": "DEMO401",
+      "case_version": "synthetic-shared-v2",
+      "scoring_version": "integrated-evidence-research-survey-v1",
+      "source": "synthetic",
+      "weights": {
+        "history": 0.6,
+        "research": 0.2,
+        "questionnaire": 0.2
+      },
+      "weights_validated": false,
+      "questionnaire_rule": "三構面完整才等權平均；每構面三題，支援需求不扣分。",
+      "candidate_count": 1,
+      "rankable_count": 0,
+      "candidates": [
+        {
+          "candidate_id": "PUBLIC-TF",
+          "name": "示例教師 F",
+          "components": {
+            "history": 33.33,
+            "research": 78.85,
+            "questionnaire": 66.66
+          },
+          "weighted_contributions": {
+            "history": 20.0,
+            "research": 15.77,
+            "questionnaire": 13.33
+          },
+          "integrated_score": 49.1,
+          "integrated_rank": null,
+          "rankable_score": null,
+          "status": "contact_pending",
+          "status_label": "聯繫許可待確認，未列洽詢",
+          "missing": [],
+          "contact_permission": null,
+          "survey_response_id": "FICTIONAL-SURVEY-F",
+          "history_evidence_ids": [
+            "PUBLIC-O0024",
+            "PUBLIC-O0025"
+          ],
+          "research_profile_id": "FICTIONAL-F",
+          "research_source_url": null,
+          "qualification": "正式資格、當期負荷與時段仍待人工核對"
+        }
+      ],
+      "shortlist": [],
+      "limitations": [
+        "60/20/20 為展示預設，尚未經專家校準或以真實問卷驗證。",
+        "整合分數是洽詢比較指標，非教學品質、正式資格或適任機率。",
+        "現有滾動回測僅驗證歷史授課模型，不是此三來源整合評分的效果驗證。",
+        "未同意分析或缺資料不補零；未取得聯繫許可不列洽詢名次。",
+        "研究專長與歷史相關課程可能重複計分，仍需專家檢查。"
+      ]
+    }
+  }
+}

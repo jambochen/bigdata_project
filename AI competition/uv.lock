@@ -736,6 +736,8 @@ dependencies = [
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
     { name = "scikit-learn" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "uvicorn" },
 ]
 
@@ -761,6 +763,7 @@ requires-dist = [
     { name = "pillow", marker = "extra == 'reports'", specifier = ">=10,<13" },
     { name = "reportlab", marker = "extra == 'reports'", specifier = ">=4,<5" },
     { name = "scikit-learn", specifier = ">=1.5,<2" },
+    { name = "scipy", specifier = ">=1.13,<2" },
     { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 provides-extras = ["reports", "notebook"]

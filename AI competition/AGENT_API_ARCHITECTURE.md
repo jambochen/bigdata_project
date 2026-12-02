@@ -15,8 +15,12 @@ flowchart TD
     G --> H
 ```
 
-網頁透過 FastAPI 執行情境；Power BI 讀取同邏輯預先計算的快照，沒有模型、Prompt、認證金鑰或資料庫寫回。歷史總分不因問卷或研究權重試驗改動。
+網頁透過 FastAPI 執行情境；Power BI 讀取同邏輯預先計算的快照，沒有模型、Prompt、認證金鑰或資料庫寫回。歷史總分保留；新增三來源整合評分供主畫面洽詢排序，與原歷史分數分列。
 
 公開來源：synthetic-shared-v2 完整候選池與自行虛構問卷。真人來源：授權本機快照及 SQL 展示表，問卷預設全未知。API 的 source、課號及候選代碼均驗證；不接受 provider、Prompt、SQL 或任意檔案路徑。
 
 模型提供者已移除；舊 chat API 明確回覆 410。Azure 並未部署，本次沒有任何付費模型呼叫。
+
+## 三來源整合排序（2026-12-02）
+
+`POST /api/assistant/integrated` 接受課號、來源及合計為 1 的正權重（預設 history=.6、research=.2、questionnaire=.2）。回傳三構面分數、加權貢獻、整合分數、洽詢名次及缺口。問卷缺答、未同意或研究身分未核對不補零；聯繫許可未確認不列洽詢。Power BI 使用相同 Python 函式的離線輸出，無模型呼叫。

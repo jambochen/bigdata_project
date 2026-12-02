@@ -3,9 +3,9 @@
   "name": "ScenarioEvidence",
   "position": {
     "x": 350,
-    "y": 290,
+    "y": 1090,
     "width": 880,
-    "height": 140,
+    "height": 150,
     "z": 3,
     "tabOrder": 10
   },
@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'情境一｜推薦證據比較（點選教師橫條連動）'"
+                  "Value": "'原五構面歷史分數比較（未包含研究與問卷）'"
                 }
               }
             },
